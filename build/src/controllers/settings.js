@@ -3,7 +3,7 @@ function cfSettingsLinks() { const t = setInterval(() => { const v = $("view"); 
 
 /* ---------- collections ---------- */
 window.viewCreditflexSettings=async function(){
- const v=$("view"),theme=localStorage.getItem("creditflex-theme")||"light",accent=localStorage.getItem("creditflex-accent")||"orange",buzz=localStorage.getItem("creditflex-buzz")!=="off";
+ const v=$("view"),theme=localStorage.getItem("creditflex-theme")||"light",buzz=localStorage.getItem("creditflex-buzz")!=="off";
  const last=localStorage.getItem("creditflex-last-sync");
  const seg=(id,opts,cur)=>'<div class="cf-seg" id="'+id+'">'+opts.map(o=>'<button type="button" data-v="'+o[0]+'" class="'+(o[0]===cur?"on":"")+'">'+o[1]+'</button>').join("")+'</div>';
 
