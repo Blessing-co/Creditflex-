@@ -38,7 +38,7 @@ const stub = cfg => `(function(){
       return Promise.resolve({data,error:null}).then(res,rej);};
     return b;}
   const sbm={auth:{getSession:async()=>({data:{session:cfg.loggedOut?null:{}}}),getUser:async()=>({data:{user:{id:'u1'}}}),
-    signOut:async()=>({}),signInWithPassword:async()=>({error:{message:'Invalid login credentials'}}),signUp:async()=>({error:null}),
+    signOut:async()=>({}),signInWithPassword:async()=>({error:cfg.authError||{message:'Invalid login credentials'}}),signUp:async()=>({error:null}),
     resetPasswordForEmail:async()=>({error:null}),updateUser:async()=>({error:null}),onAuthStateChange:()=>{}},
     from:t=>builder(t), rpc:async(n,a)=>{calls.push(['rpc',n,a]);return{data:RPC[n]??null,error:null};},
     functions:{invoke:async(n,o)=>{calls.push(['fn',n,o.body]);return{data:{ok:true,message:'SMS sent.'},error:null};}},
@@ -139,15 +139,21 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process
   { const lo = await open(browser, { loggedOut: true }); const lp = lo.page;
     await lp.fill("#em", "unknown@example.com"); await lp.fill("#pw", "wrong-password"); await lp.click("#authBtn"); await lp.waitForTimeout(150);
     ok((await lp.textContent("#authMsg")).includes("Incorrect email or password."), "sign-in uses a generic message for invalid credentials");
-    ok(await lp.$("#lg") !== null, "sign-in screen has a Privacy & terms link");
-    await lp.click("#lg"); await lp.waitForTimeout(300); await shot(lp, "17-legal-popup");
-    const lt = await lp.textContent("#cf-legal");
+    await lo.ctx.close();
+    const limited = await open(browser, { loggedOut: true, authError: { status: 429, message: "rate limit exceeded" } });
+    await limited.page.fill("#em", "agent@example.com"); await limited.page.fill("#pw", "some-password"); await limited.page.click("#authBtn"); await limited.page.waitForTimeout(150);
+    ok((await limited.page.textContent("#authMsg")).includes("Too many sign-in attempts."), "rate-limit responses are presented clearly");
+    await limited.ctx.close();
+    const lo2 = await open(browser, { loggedOut: true }); const lp2 = lo2.page;
+    ok(await lp2.$("#lg") !== null, "sign-in screen has a Privacy & terms link");
+    await lp2.click("#lg"); await lp2.waitForTimeout(300); await shot(lp, "17-legal-popup");
+    const lt = await lp2.textContent("#cf-legal");
     ok(lt.includes("Act 843") && lt.includes("Terms of use") && lt.includes("020 670 9055"), "privacy pop-up shows the notice, terms and contact");
-    await lp.click("#cf-legal-x"); ok(await lp.$("#cf-legal") === null, "privacy pop-up closes");
-    const mf = await lp.evaluate(async () => { const m = await (await fetch(document.querySelector('link[rel=manifest]').href)).json(); const ok = await Promise.all(m.icons.map(i => fetch(i.src).then(r => r.ok && r.headers.get("content-type").includes("image/png")))); return { name: m.short_name, display: m.display, icons: ok }; });
+    await lp2.click("#cf-legal-x"); ok(await lp2.$("#cf-legal") === null, "privacy pop-up closes");
+    const mf = await lp2.evaluate(async () => { const m = await (await fetch(document.querySelector('link[rel=manifest]').href)).json(); const ok = await Promise.all(m.icons.map(i => fetch(i.src).then(r => r.ok && r.headers.get("content-type").includes("image/png")))); return { name: m.short_name, display: m.display, icons: ok }; });
     ok(mf.name === "Creditflex" && mf.display === "standalone" && mf.icons.length === 3 && mf.icons.every(Boolean), "manifest is valid and all 3 icons load");
-    ok(await lp.$('link[rel="apple-touch-icon"]') !== null, "iPhone home-screen icon is declared");
-    await lo.ctx.close(); }
+    ok(await lp2.$('link[rel="apple-touch-icon"]') !== null, "iPhone home-screen icon is declared");
+ }
   t = await open(browser, { role: "agent", onboarded: true }); p = t.page;
   ok(await p.$("#cf-tour") === null, "no tour for returning agent");
   ok(await p.$("nav.fixed.bottom-0") === null, "no bottom bar any more");
