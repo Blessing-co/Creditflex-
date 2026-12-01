@@ -146,7 +146,7 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process
     await limited.ctx.close();
     const lo2 = await open(browser, { loggedOut: true }); const lp2 = lo2.page;
     ok(await lp2.$("#lg") !== null, "sign-in screen has a Privacy & terms link");
-    await lp2.click("#lg"); await lp2.waitForTimeout(300); await shot(lp, "17-legal-popup");
+    await lp2.click("#lg"); await lp2.waitForTimeout(300); await shot(lp2, "17-legal-popup");
     const lt = await lp2.textContent("#cf-legal");
     ok(lt.includes("Act 843") && lt.includes("Terms of use") && lt.includes("020 670 9055"), "privacy pop-up shows the notice, terms and contact");
     await lp2.click("#cf-legal-x"); ok(await lp2.$("#cf-legal") === null, "privacy pop-up closes");
