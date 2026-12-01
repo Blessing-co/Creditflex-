@@ -52,6 +52,37 @@ html{background:#F3EBDD}
 header{background-color:rgba(243,235,221,.96)}
 #primaryNav{background-color:rgba(243,235,221,.97)}
 </style>
+<style id="creditflex-cream-black-override">
+:root{color-scheme:light;--cf-a:#171717!important;--cf-a2:#000000!important;--cf-t:#E5D9CA!important}
+html,body,#app,#view{background:#F3EBDD!important;color:#171717!important}
+.bg-background,.bg-surface{background:#F3EBDD!important}
+.bg-surface-container-lowest,.bg-white{background:#FFFDF9!important}
+.bg-surface-container-low{background:#EEE4D6!important}
+.bg-surface-container{background:#E5D9CA!important}
+.bg-surface-container-high{background:#DCD0C2!important}
+.bg-surface-container-highest{background:#D2C5B6!important}
+.text-on-surface,.text-on-background,.text-slate-900{color:#171717!important}
+.text-on-surface-variant{color:#514A43!important}
+.bg-primary,.bg-primary-container{background:#171717!important;color:#F3EBDD!important}
+.text-primary,.text-primary-container{color:#171717!important}
+.text-on-primary,.text-on-primary-container{color:#F3EBDD!important}
+.bg-primary-fixed{background:#E5D9CA!important}.text-on-primary-fixed{color:#171717!important}
+.border-outline-variant,.border-primary-container{border-color:#C9BFB2!important}
+.hover\\:bg-primary:hover{background:#000!important;color:#F3EBDD!important}
+.accent-primary{accent-color:#171717!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #171717!important;outline-offset:2px}
+header,#primaryNav{background:rgba(243,235,221,.97)!important}
+.cf-seg{background:#E5D9CA!important}
+.cf-seg button.on,.cf-tour-actions #cf-tour-next,.cf-tour-actions #cf-w-go{background:#171717!important;color:#F3EBDD!important;border-color:#171717!important}
+#cf-accents,.space-y-4>div:has(#cf-accents){display:none!important}
+html[data-cf-theme="dark"]{color-scheme:dark}
+html[data-cf-theme="dark"] body,html[data-cf-theme="dark"] #app,html[data-cf-theme="dark"] #view{background:#171717!important;color:#F3EBDD!important}
+html[data-cf-theme="dark"] .bg-surface,html[data-cf-theme="dark"] .bg-surface-container-lowest,html[data-cf-theme="dark"] .bg-surface-container-low,html[data-cf-theme="dark"] .bg-surface-container,html[data-cf-theme="dark"] .bg-surface-container-high,html[data-cf-theme="dark"] .bg-surface-container-highest,html[data-cf-theme="dark"] .bg-white{background:#252525!important;color:#F3EBDD!important}
+html[data-cf-theme="dark"] .text-on-surface,html[data-cf-theme="dark"] .text-on-surface-variant,html[data-cf-theme="dark"] .text-primary{color:#F3EBDD!important}
+html[data-cf-theme="dark"] .bg-primary,html[data-cf-theme="dark"] .bg-primary-container{background:#F3EBDD!important;color:#171717!important}
+html[data-cf-theme="dark"] header,html[data-cf-theme="dark"] nav{background:rgba(23,23,23,.97)!important}
+html[data-cf-theme="dark"] input,html[data-cf-theme="dark"] select{background:#303030!important;color:#F3EBDD!important;border-color:#555!important}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -74,6 +105,16 @@ header{background-color:rgba(243,235,221,.96)}
 })();
 </script>
 <script src="/app.js"></script>
+<script>
+(function(){
+ try{localStorage.removeItem("creditflex-accent");}catch(e){}
+ var r=document.documentElement;
+ r.removeAttribute("data-cf-accent");
+ r.style.removeProperty("--cf-a");r.style.removeProperty("--cf-a2");r.style.removeProperty("--cf-t");
+ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#F3EBDD";
+ window.cfApplyAccent=function(){r.removeAttribute("data-cf-accent");r.style.setProperty("--cf-a","#171717");r.style.setProperty("--cf-a2","#000000");r.style.setProperty("--cf-t","#E5D9CA");};
+})();
+</script>
 <script src="/quick.js"></script>
 <script src="/social.js"></script>
 </body>
