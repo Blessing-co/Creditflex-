@@ -156,9 +156,9 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process
  }
   t = await open(browser, { role: "agent", onboarded: true }); p = t.page;
   ok(await p.$("#cf-tour") === null, "no tour for returning agent");
-  ok(await p.$("nav.fixed.bottom-0") === null, "no bottom bar any more");
+  ok(await p.$("#primaryNav") !== null && (await p.$("#primaryNav button[data-primary]")).length === 4, "four familiar primary destinations stay visible in the bottom navigation");
   await p.click("#menuBtn"); await p.waitForTimeout(200); await shot(p, "03-menu-agent");
-  ok((await p.$$("#menuPanel button[data-t]")).length === 7, "agent menu has 7 tabs");
+  ok((await p.$("#menuPanel button[data-t]")).length === 3, "agent More menu contains only secondary destinations");
   { const bx = await (await p.$("#menuPanel")).boundingBox(); ok(bx.x + bx.width > 335 && bx.y < 90, "menu sits at the top right"); }
   await nav(p, "privacy"); await p.waitForTimeout(300);
   ok((await p.textContent("#view")).includes("Privacy notice") && (await p.textContent("#view")).includes("Terms of use"), "Privacy & terms page opens from the menu");
@@ -320,7 +320,7 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process
   t = await open(browser, { role: "admin", onboarded: true }); p = t.page;
   ok(await p.$("#cf-tour") === null, "admin never sees the first-login tour");
   await p.click("#menuBtn"); await p.waitForTimeout(200); await shot(p, "12-menu-admin");
-  ok((await p.$$("#menuPanel button[data-t]")).length === 8, "admin menu has 8 tabs");
+  ok((await p.$("#menuPanel button[data-t]")).length === 4, "admin More menu contains secondary destinations including Manage");
   await nav(p, "pay"); await p.waitForSelector(".pick"); await p.click(".pick"); await p.waitForSelector("#pd");
   ok(true, "admin still has the payment date field");
   await nav(p, "announce"); await p.waitForSelector("#an-f"); await p.fill("#an-t", "Meeting"); await p.fill("#an-b", "Friday 9am"); await p.click("#an-s"); await p.waitForTimeout(600);
