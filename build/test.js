@@ -137,6 +137,8 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process
     await nt.ctx.close(); }
   // sign-in screen: privacy pop-up and installable app files
   { const lo = await open(browser, { loggedOut: true }); const lp = lo.page;
+    await lp.fill("#em", "unknown@example.com"); await lp.fill("#pw", "wrong-password"); await lp.click("#authBtn"); await lp.waitForTimeout(150);
+    ok((await lp.textContent("#authMsg")).includes("Incorrect email or password."), "sign-in uses a generic message for invalid credentials");
     ok(await lp.$("#lg") !== null, "sign-in screen has a Privacy & terms link");
     await lp.click("#lg"); await lp.waitForTimeout(300); await shot(lp, "17-legal-popup");
     const lt = await lp.textContent("#cf-legal");
