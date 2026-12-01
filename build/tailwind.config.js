@@ -3,17 +3,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "background": "#f9f9ff", "surface": "#f9f9ff", "surface-bright": "#f9f9ff", "surface-dim": "#d0daf2",
-        "surface-variant": "#d9e3fb", "surface-container-lowest": "#ffffff", "surface-container-low": "#f0f3ff",
-        "surface-container": "#e8eeff", "surface-container-high": "#dfe8ff", "surface-container-highest": "#d9e3fb",
-        "on-surface": "#111c2d", "on-surface-variant": "#3f4944", "on-background": "#111c2d",
-        "outline": "#6f7a73", "outline-variant": "#bec9c2",
-        "primary": "#00513a", "on-primary": "#ffffff", "primary-container": "#0b6b4f", "on-primary-container": "#96e8c5",
-        "primary-fixed": "#a0f3cf", "primary-fixed-dim": "#85d7b4", "on-primary-fixed": "#002116",
-        "secondary": "#535f71", "secondary-container": "#d7e3f9", "on-secondary-container": "#596577",
-        "secondary-fixed": "#d7e3f9", "on-secondary-fixed": "#101c2c",
-        "tertiary": "#673d00", "tertiary-container": "#885200", "on-tertiary-container": "#ffd09f",
-        "tertiary-fixed": "#ffddbb", "on-tertiary-fixed": "#2b1700",
+        "background": "#F3EBDD", "surface": "#F3EBDD", "surface-bright": "#FFF9F0", "surface-dim": "#E3D7C8",
+        "surface-variant": "#E7DDCF", "surface-container-lowest": "#FFFDF9", "surface-container-low": "#EEE4D6",
+        "surface-container": "#E5D9CA", "surface-container-high": "#DCD0C2", "surface-container-highest": "#D2C5B6",
+        "on-surface": "#171717", "on-surface-variant": "#514A43", "on-background": "#171717",
+        "outline": "#786F66", "outline-variant": "#C9BFB2",
+        "primary": "#8F4527", "on-primary": "#FFFFFF", "primary-container": "#B95F35", "on-primary-container": "#FFF0E8",
+        "primary-fixed": "#F2D2C0", "primary-fixed-dim": "#E6B79E", "on-primary-fixed": "#32160C",
+        "secondary": "#2B2B2B", "secondary-container": "#DED7CE", "on-secondary-container": "#302A25",
+        "secondary-fixed": "#DED7CE", "on-secondary-fixed": "#171717",
+        "tertiary": "#7C351C", "tertiary-container": "#A84F2D", "on-tertiary-container": "#FFF0E8",
+        "tertiary-fixed": "#F2D2C0", "on-tertiary-fixed": "#32160C",
         "error": "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a"
       },
       borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
