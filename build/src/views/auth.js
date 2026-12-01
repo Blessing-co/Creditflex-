@@ -48,7 +48,17 @@ function renderLogin(note) {
     }
     const { error } = await Auth.signIn(email, password);
     busy(b, false);
-    if (error) return say("authMsg", error.message);
+    if (error) {
+      const message = String(error.message || "").toLowerCase();
+      const code = String(error.code || "").toLowerCase();
+      if (error.status === 429 || code === "over_request_rate_limit" || /rate limit|too many requests/.test(message)) {
+        return say("authMsg", "Too many sign-in attempts. Wait a few minutes and try again.");
+      }
+      if (error.status === 400 || code === "invalid_credentials" || /invalid login credentials/.test(message)) {
+        return say("authMsg", "Incorrect email or password.");
+      }
+      return say("authMsg", "Unable to sign in right now. Please try again shortly.");
+    }
     await loadMe();
   };
 }
