@@ -19,35 +19,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=account_balance_wallet,add,arrow_back,block,bug_report,call,campaign,cancel,check_circle,delete,download,edit,error,event,grid_view,group,hourglass_top,image,info,inventory_2,lock,logout,manage_accounts,menu,more_horiz,notifications,palette,payments,person_add,person_search,photo_library,policy,query_stats,receipt_long,school,search,send,settings,sync,upload_file,verified,visibility,visibility_off&amp;display=block" rel="stylesheet">
 <script src="/vendor/supabase.js"></script>
 <link rel="stylesheet" href="/styles.css">\n<style id="creditflex-brand-theme">
-:root{color-scheme:light;--cf-brand:#171717;--cf-brand-dark:#000000;--cf-cream:#F3EBDD;--cf-ink:#171717}
+:root{color-scheme:light;--cf-brand:#202329;--cf-brand-dark:#000000;--cf-cream:#F3F4F6;--cf-ink:#202329}
 body{background:var(--cf-cream)!important;color:var(--cf-ink)!important}
-.bg-background,.bg-surface{background-color:#F3EBDD!important}
-.bg-surface-container-lowest{background-color:#FFFDF9!important}
-.bg-surface-container-low{background-color:#EEE4D6!important}
-.bg-surface-container{background-color:#E5D9CA!important}
-.bg-surface-container-high{background-color:#DCD0C2!important}
-.bg-surface-container-highest{background-color:#D2C5B6!important}
-.text-on-surface,.text-on-background{color:#171717!important}
-.text-on-surface-variant{color:#514A43!important}
-.bg-primary-container{background-color:#171717!important}
+.bg-background,.bg-surface{background-color:#F3F4F6!important}
+.bg-surface-container-lowest{background-color:#FFFFFF!important}
+.bg-surface-container-low{background-color:#ECEEF1!important}
+.bg-surface-container{background-color:#E2E5E9!important}
+.bg-surface-container-high{background-color:#D7DBE2!important}
+.bg-surface-container-highest{background-color:#C9CED6!important}
+.text-on-surface,.text-on-background{color:#202329!important}
+.text-on-surface-variant{color:#626873!important}
+.bg-primary-container{background-color:#202329!important}
 .text-primary-container,.text-primary{color:#000000!important}
-.bg-primary-fixed{background-color:#E5D9CA!important}
+.bg-primary-fixed{background-color:#E2E5E9!important}
 .text-on-primary-fixed{color:#32160C!important}
-.border-outline-variant{border-color:#C9BFB2!important}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #171717!important;outline-offset:2px}
+.border-outline-variant{border-color:#C9CED6!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #202329!important;outline-offset:2px}
 html[data-cf-theme="dark"]{color-scheme:dark}
-html[data-cf-theme="dark"] body{background:#171717!important;color:#F3EBDD!important}
-html[data-cf-theme="dark"] .bg-surface,html[data-cf-theme="dark"] .bg-surface-container-lowest,html[data-cf-theme="dark"] .bg-surface-container-low,html[data-cf-theme="dark"] .bg-surface-container,html[data-cf-theme="dark"] .bg-surface-container-high,html[data-cf-theme="dark"] .bg-surface-container-highest{background:#252525!important;color:#F3EBDD!important}
-html[data-cf-theme="dark"] .text-on-surface,html[data-cf-theme="dark"] .text-on-surface-variant{color:#F3EBDD!important}
+html[data-cf-theme="dark"] body{background:#202329!important;color:#F3F4F6!important}
+html[data-cf-theme="dark"] .bg-surface,html[data-cf-theme="dark"] .bg-surface-container-lowest,html[data-cf-theme="dark"] .bg-surface-container-low,html[data-cf-theme="dark"] .bg-surface-container,html[data-cf-theme="dark"] .bg-surface-container-high,html[data-cf-theme="dark"] .bg-surface-container-highest{background:#252525!important;color:#F3F4F6!important}
+html[data-cf-theme="dark"] .text-on-surface,html[data-cf-theme="dark"] .text-on-surface-variant{color:#F3F4F6!important}
 html[data-cf-theme="dark"] header,html[data-cf-theme="dark"] nav{background:rgba(23,23,23,.97)!important}
 
 /* Creditflex brand balance: cream and near-black form the interface; burnt orange is an accent. */
-html{background:#F3EBDD}
-#app{min-height:100vh;background:#F3EBDD;color:#171717}
-.bg-white{background-color:#FFFDF9!important}
-.bg-primary{background-color:#171717!important}
-.text-on-primary{color:#FFFDF9!important}
-.bg-primary-container{background-color:#171717!important;color:#FFFDF9!important}
+html{background:#F3F4F6}
+#app{min-height:100vh;background:#F3F4F6;color:#202329}
+.bg-white{background-color:#FFFFFF!important}
+.bg-primary{background-color:#202329!important}
+.text-on-primary{color:#FFFFFF!important}
+.bg-primary-container{background-color:#202329!important;color:#FFFFFF!important}
 .text-primary,.text-primary-container{color:#000000!important}
 header{background-color:rgba(243,235,221,.96)}
 #primaryNav{background-color:rgba(243,235,221,.97)}
@@ -116,8 +116,8 @@ html[data-cf-theme="dark"] .cf-card,html[data-cf-theme="dark"] .cf-panel{border-
  var r=document.documentElement;
  r.removeAttribute("data-cf-accent");
  r.style.removeProperty("--cf-a");r.style.removeProperty("--cf-a2");r.style.removeProperty("--cf-t");
- var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#F3EBDD";
- window.cfApplyAccent=function(){r.removeAttribute("data-cf-accent");r.style.setProperty("--cf-a","#171717");r.style.setProperty("--cf-a2","#000000");r.style.setProperty("--cf-t","#E5D9CA");};
+ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#F3F4F6";
+ window.cfApplyAccent=function(){r.removeAttribute("data-cf-accent");r.style.setProperty("--cf-a","#202329");r.style.setProperty("--cf-a2","#000000");r.style.setProperty("--cf-t","#E2E5E9");};
 })();
 </script>
 <script src="/quick.js"></script>
