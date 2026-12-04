@@ -3,15 +3,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "background": "#f9f9ff", "surface": "#f9f9ff", "surface-bright": "#f9f9ff", "surface-dim": "#d0daf2",
-        "surface-variant": "#d9e3fb", "surface-container-lowest": "#ffffff", "surface-container-low": "#f0f3ff",
-        "surface-container": "#e8eeff", "surface-container-high": "#dfe8ff", "surface-container-highest": "#d9e3fb",
-        "on-surface": "#111c2d", "on-surface-variant": "#3f4944", "on-background": "#111c2d",
-        "outline": "#6f7a73", "outline-variant": "#bec9c2",
-        "primary": "#00513a", "on-primary": "#ffffff", "primary-container": "#0b6b4f", "on-primary-container": "#96e8c5",
-        "primary-fixed": "#a0f3cf", "primary-fixed-dim": "#85d7b4", "on-primary-fixed": "#002116",
-        "secondary": "#535f71", "secondary-container": "#d7e3f9", "on-secondary-container": "#596577",
-        "secondary-fixed": "#d7e3f9", "on-secondary-fixed": "#101c2c",
+        "background": "#F3ECDD", "surface": "#F3ECDD", "surface-bright": "#F3ECDD", "surface-dim": "#D3C9B3",
+        "surface-variant": "#E3D9C4", "surface-container-lowest": "#FBF7EE", "surface-container-low": "#EFE7D6",
+        "surface-container": "#EAE1CE", "surface-container-high": "#E3D9C4", "surface-container-highest": "#DCD1BA",
+        "on-surface": "#1D1B18", "on-surface-variant": "#5A5448", "on-background": "#1D1B18",
+        "outline": "#7A7366", "outline-variant": "#D9D0BC",
+        "primary": "#A9481F", "on-primary": "#ffffff", "primary-container": "#1D1B18", "on-primary-container": "#F0B491",
+        "primary-fixed": "#F2D9C8", "primary-fixed-dim": "#E0875A", "on-primary-fixed": "#3A1708",
+        "secondary": "#5A5448", "secondary-container": "#E3D9C4", "on-secondary-container": "#3A3732",
+        "secondary-fixed": "#E3D9C4", "on-secondary-fixed": "#1D1B18",
         "tertiary": "#673d00", "tertiary-container": "#885200", "on-tertiary-container": "#ffd09f",
         "tertiary-fixed": "#ffddbb", "on-tertiary-fixed": "#2b1700",
         "error": "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a"
