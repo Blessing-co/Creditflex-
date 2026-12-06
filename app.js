@@ -1170,13 +1170,13 @@ async function cfRenderQueue(){const el=$("cf-queue-list");if(!el)return;const r
 window.refreshCreditflexQueueCount=cfRenderQueue;
 const CF_ACCENTS={green:["#141311","#000000","#FFF0EA"],blue:["#2F5D50","#1F4137","#DDE8E2"],purple:["#6B4A2B","#4E3520","#EADCC8"],orange:["#B8741A","#8F5A12","#F6E3BC"],rose:["#9A3B2E","#742B21","#F1D8D3"]};
 const CF_DESIGNS=[
-{id:"agility",name:"Agility Pay",note:"Cream · ink · burnt orange",colors:["#f5f4ef","#171715","#df7049"]},
-{id:"canva",name:"Canva Studio",note:"Charcoal · slate · cool grey",colors:["#eceef1","#17191d","#858b95"]},
-{id:"green",name:"Classic Green",note:"Soft neutral · forest green",colors:["#f5f7f4","#173c32","#5f927c"]},
-{id:"blue",name:"Ocean Blue",note:"Ice grey · deep blue",colors:["#f1f5f9","#183b63","#5b91c8"]},
-{id:"mocha",name:"Mocha",note:"Warm stone · espresso",colors:["#f4f0e9","#49372d","#a17a5b"]},
-{id:"amber",name:"Amber",note:"Ivory · dark umber · amber",colors:["#f8f4eb","#3f3425","#bd852e"]},
-{id:"rose",name:"Rosewood",note:"Soft neutral · muted rose",colors:["#f7f1f0","#512f35","#b66f78"]}
+{id:"agility",name:"Citrus & Plum",note:"Soft apricot · deep plum · citrus gold",colors:["#F7E9D9","#402A4A","#C58A21"]},
+{id:"canva",name:"Coral & Teal",note:"Sea glass · deep teal · vivid coral",colors:["#DCEDE9","#184A52","#C94F45"]},
+{id:"green",name:"Forest & Berry",note:"Fresh mint · forest · raspberry",colors:["#DDEBDD","#244B38","#B43E72"]},
+{id:"blue",name:"Indigo & Saffron",note:"Lavender · indigo · saffron",colors:["#E6E5F5","#283E88","#D2A02C"]},
+{id:"mocha",name:"Plum & Mint",note:"Warm stone · aubergine · cool mint",colors:["#EEE4DC","#513047","#4F907E"]},
+{id:"amber",name:"Petrol & Lime",note:"Pale lemon · petrol · electric lime",colors:["#F0EFCF","#174D4A","#A7BC36"]},
+{id:"rose",name:"Violet & Rose",note:"Soft blush · violet · rose pink",colors:["#F2E1E9","#352B63","#C94D83"]}
 ];
 function cfApplyDesign(name){const id=CF_DESIGNS.some(d=>d.id===name)?name:"agility";try{localStorage.setItem("creditflex-design",id);}catch(e){}document.documentElement.dataset.cfDesign=id;const mt=document.querySelector('meta[name="theme-color"]');const d=CF_DESIGNS.find(x=>x.id===id);if(mt&&d)mt.content=d.colors[0];}
 cfApplyDesign(localStorage.getItem("creditflex-design")||"agility");
