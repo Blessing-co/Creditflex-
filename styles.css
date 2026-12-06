@@ -479,3 +479,72 @@ html[data-cf-design] #view{
   html[data-cf-design] #view:before,
   html[data-cf-design] #view:after{animation:none!important}
 }
+
+
+/* Visible ambient shapes: place them above the page background but below UI content. */
+html[data-cf-design] #view{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+html[data-cf-design] #view:before,
+html[data-cf-design] #view:after{
+  z-index:0!important;
+  pointer-events:none;
+}
+html[data-cf-design] #view:before{
+  position:absolute;
+  top:5%;
+  right:4%;
+  width:clamp(150px,22vw,280px);
+  height:clamp(150px,22vw,280px);
+  border-radius:0;
+  opacity:.24;
+  background:
+    radial-gradient(circle at 35% 35%,var(--cf-accent) 0 17%,transparent 18%),
+    radial-gradient(circle at 72% 70%,var(--cf-nav) 0 11%,transparent 12%),
+    conic-gradient(from 25deg at 70% 25%,transparent 0 70deg,var(--cf-accent) 72deg 88deg,transparent 90deg),
+    linear-gradient(45deg,transparent 43%,var(--cf-nav) 44% 47%,transparent 48%);
+  animation:cfShapeFloatA 23s ease-in-out infinite alternate!important;
+}
+html[data-cf-design] #view:after{
+  position:absolute;
+  top:42%;
+  left:2%;
+  width:clamp(110px,17vw,210px);
+  height:clamp(110px,17vw,210px);
+  opacity:.20;
+  background:
+    linear-gradient(135deg,var(--cf-nav) 0 48%,transparent 49%),
+    radial-gradient(circle at 72% 72%,var(--cf-accent) 0 18%,transparent 19%);
+  clip-path:polygon(50% 0,100% 25%,82% 100%,12% 82%,0 28%);
+  animation:cfShapeFloatB 29s ease-in-out infinite alternate!important;
+}
+html[data-cf-design] #view > *{
+  position:relative;
+  z-index:1;
+}
+html[data-cf-design] #view > header,
+html[data-cf-design] #view > nav{
+  z-index:3;
+}
+@keyframes cfShapeFloatA{
+  0%{transform:translate3d(0,-8px,0) rotate(-8deg) scale(.94)}
+  35%{transform:translate3d(-34px,32px,0) rotate(18deg) scale(1.08)}
+  70%{transform:translate3d(22px,64px,0) rotate(42deg) scale(.98)}
+  100%{transform:translate3d(-18px,18px,0) rotate(68deg) scale(1.04)}
+}
+@keyframes cfShapeFloatB{
+  0%{transform:translate3d(-8px,0,0) rotate(12deg) scale(1)}
+  40%{transform:translate3d(30px,-26px,0) rotate(-18deg) scale(1.12)}
+  75%{transform:translate3d(58px,28px,0) rotate(-42deg) scale(.92)}
+  100%{transform:translate3d(18px,46px,0) rotate(-62deg) scale(1.04)}
+}
+@media(max-width:600px){
+  html[data-cf-design] #view:before{top:3%;right:-6%;opacity:.19}
+  html[data-cf-design] #view:after{top:48%;left:-5%;opacity:.16}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-cf-design] #view:before,
+  html[data-cf-design] #view:after{animation:none!important}
+}
