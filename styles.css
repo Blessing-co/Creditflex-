@@ -417,3 +417,65 @@ html[data-cf-design] .cf-hero #npForm>button:hover{
 html[data-cf-design] .cf-hero button:not(#authBtn):not([type=submit]){
   color:var(--cf-ink)!important;
 }
+
+
+/* Ambient geometric motion — slow, low-contrast shapes behind the interface. */
+html[data-cf-design] body{
+  background-image:
+    radial-gradient(circle at 9% 18%,color-mix(in srgb,var(--cf-accent) 17%,transparent) 0 54px,transparent 56px),
+    radial-gradient(circle at 88% 22%,color-mix(in srgb,var(--cf-nav) 13%,transparent) 0 76px,transparent 78px),
+    radial-gradient(circle at 76% 82%,color-mix(in srgb,var(--cf-accent) 12%,transparent) 0 42px,transparent 44px),
+    radial-gradient(circle at 22% 88%,color-mix(in srgb,var(--cf-nav) 10%,transparent) 0 64px,transparent 66px);
+  background-size:100% 100%;
+  background-attachment:fixed;
+  animation:cfAmbientDrift 48s ease-in-out infinite alternate;
+}
+html[data-cf-design] #view:before{
+  animation:cfShapeFloatA 37s ease-in-out infinite alternate;
+  transform-origin:center;
+}
+html[data-cf-design] #view:after{
+  animation:cfShapeFloatB 44s ease-in-out infinite alternate;
+  transform-origin:center;
+}
+html[data-cf-design] #view{
+  background-image:
+    linear-gradient(135deg,transparent 0 48%,color-mix(in srgb,var(--cf-accent) 7%,transparent) 49% 51%,transparent 52%),
+    linear-gradient(45deg,transparent 0 48%,color-mix(in srgb,var(--cf-nav) 6%,transparent) 49% 51%,transparent 52%);
+  background-size:180px 180px,240px 240px;
+  background-position:0 0,70px 90px;
+  animation:cfPatternDrift 58s linear infinite;
+}
+@keyframes cfAmbientDrift{
+  0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%}
+  50%{background-position:5% 8%,94% 8%,94% 92%,6% 94%}
+  100%{background-position:10% 2%,88% 12%,88% 86%,12% 88%}
+}
+@keyframes cfShapeFloatA{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  35%{transform:translate3d(-24px,32px,0) rotate(24deg) scale(1.08)}
+  70%{transform:translate3d(18px,54px,0) rotate(48deg) scale(.94)}
+  100%{transform:translate3d(-12px,18px,0) rotate(70deg) scale(1.04)}
+}
+@keyframes cfShapeFloatB{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  40%{transform:translate3d(28px,-18px,0) rotate(-22deg)}
+  75%{transform:translate3d(46px,22px,0) rotate(-48deg)}
+  100%{transform:translate3d(12px,38px,0) rotate(-66deg)}
+}
+@keyframes cfPatternDrift{
+  from{background-position:0 0,70px 90px}
+  to{background-position:180px 140px,-80px 240px}
+}
+@media(max-width:600px){
+  html[data-cf-design] body{background-size:100% 100%;animation-duration:64s}
+  html[data-cf-design] #view{background-size:130px 130px,170px 170px;animation-duration:72s}
+  html[data-cf-design] #view:before{animation-duration:48s}
+  html[data-cf-design] #view:after{animation-duration:56s}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-cf-design] body,
+  html[data-cf-design] #view,
+  html[data-cf-design] #view:before,
+  html[data-cf-design] #view:after{animation:none!important}
+}
