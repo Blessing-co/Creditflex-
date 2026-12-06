@@ -326,3 +326,39 @@ html[data-cf-design] #view{position:relative;isolation:isolate}
 html[data-cf-design] #view:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:8px;right:2%;width:150px;height:150px;border-radius:50%;background:var(--cf-accent);opacity:.12}
 html[data-cf-design] #view:after{content:"";position:absolute;z-index:-1;pointer-events:none;top:120px;left:-28px;width:88px;height:88px;background:var(--cf-nav);opacity:.10;clip-path:polygon(50% 0,100% 100%,0 82%)}
 @media(max-width:600px){html[data-cf-design] #view:before{width:92px;height:92px;right:0}html[data-cf-design] #view:after{width:55px;height:55px}}
+
+
+/* Menu contrast fix: keep every menu item readable on the palette navigation surface. */
+html[data-cf-design] #menuPanel{
+  background:var(--cf-nav)!important;
+  color:#fff!important;
+  border-color:color-mix(in srgb,var(--cf-nav) 72%,#fff 28%)!important;
+}
+html[data-cf-design] #menuPanel button,
+html[data-cf-design] #menuPanel button span,
+html[data-cf-design] #menuPanel button .ms,
+html[data-cf-design] #menuPanel button [class*="text-"]{
+  color:#fff!important;
+}
+html[data-cf-design] #menuPanel button{
+  background:transparent!important;
+  border-color:transparent!important;
+}
+html[data-cf-design] #menuPanel button:hover,
+html[data-cf-design] #menuPanel button:focus-visible,
+html[data-cf-design] #menuPanel button:active{
+  background:color-mix(in srgb,var(--cf-nav) 72%,#fff 28%)!important;
+  color:#fff!important;
+}
+html[data-cf-design] #menuPanel .border-t,
+html[data-cf-design] #menuPanel .border-outline-variant{
+  border-color:rgba(255,255,255,.28)!important;
+}
+html[data-cf-design] #menuPanel #lo,
+html[data-cf-design] #menuPanel #lo span,
+html[data-cf-design] #menuPanel #lo .ms{
+  color:#ffd2c8!important;
+}
+html[data-cf-design] #menuPanel #lo:hover{
+  background:rgba(255,255,255,.14)!important;
+}
