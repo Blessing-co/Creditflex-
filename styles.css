@@ -362,3 +362,58 @@ html[data-cf-design] #menuPanel #lo .ms{
 html[data-cf-design] #menuPanel #lo:hover{
   background:rgba(255,255,255,.14)!important;
 }
+
+
+/* Apply the selected palette to the signed-out/login screens too.
+   Previously the palette redesign targeted #view, leaving .cf-hero on the old theme. */
+html[data-cf-design] .cf-hero{
+  background:var(--cf-page)!important;
+  color:var(--cf-ink)!important;
+}
+html[data-cf-design] .cf-hero>section{
+  background:var(--cf-surface)!important;
+  color:var(--cf-ink)!important;
+  border-color:var(--cf-line)!important;
+}
+html[data-cf-design] .cf-hero h1,
+html[data-cf-design] .cf-hero h2,
+html[data-cf-design] .cf-hero label,
+html[data-cf-design] .cf-hero .text-on-surface{
+  color:var(--cf-ink)!important;
+}
+html[data-cf-design] .cf-hero .text-on-surface-variant{
+  color:var(--cf-muted)!important;
+}
+html[data-cf-design] .cf-hero .bg-primary-container{
+  background:var(--cf-nav)!important;
+  color:#fff!important;
+}
+html[data-cf-design] .cf-hero input:not([type=checkbox]):not([type=radio]),
+html[data-cf-design] .cf-hero select,
+html[data-cf-design] .cf-hero textarea{
+  background:var(--cf-input)!important;
+  color:var(--cf-ink)!important;
+  border-color:var(--cf-line)!important;
+}
+html[data-cf-design] .cf-hero input::placeholder{
+  color:var(--cf-muted)!important;
+}
+html[data-cf-design] .cf-hero input:focus{
+  border-color:var(--cf-accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--cf-accent) 20%,transparent)!important;
+}
+html[data-cf-design] .cf-hero #authForm>button,
+html[data-cf-design] .cf-hero #npForm>button{
+  background:var(--cf-accent)!important;
+  color:var(--cf-button-text)!important;
+  border:2px solid var(--cf-nav)!important;
+  border-radius:999px!important;
+  box-shadow:0 3px 0 var(--cf-nav)!important;
+}
+html[data-cf-design] .cf-hero #authForm>button:hover,
+html[data-cf-design] .cf-hero #npForm>button:hover{
+  filter:brightness(.96);
+}
+html[data-cf-design] .cf-hero button:not(#authBtn):not([type=submit]){
+  color:var(--cf-ink)!important;
+}
