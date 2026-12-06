@@ -702,3 +702,11 @@ html[data-cf-design] #view > nav{z-index:3}
   html[data-cf-design] #view:before,
   html[data-cf-design] #view:after{animation:none!important}
 }
+
+
+/* Arcade particle layer: canvas sits beneath app controls and content. */
+#cf-gamefield{z-index:0!important;mix-blend-mode:multiply}
+#app{position:relative;z-index:1}
+html[data-cf-design] #view:before,
+html[data-cf-design] #view:after{display:none!important}
+@media(max-width:600px){#cf-gamefield{opacity:.58!important}}
