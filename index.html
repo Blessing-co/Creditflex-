@@ -41,5 +41,86 @@
 })();
 </script>
 <script src="/app.js"></script>
+<script>
+/* Creditflex ambient arcade: two randomized 3D emitters launch small bouncing shapes. */
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var canvas=document.createElement('canvas');
+  canvas.id='cf-gamefield';
+  canvas.setAttribute('aria-hidden','true');
+  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.78;';
+  document.body.appendChild(canvas);
+  var ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return;
+  var w=0,h=0,dpr=1,emitters=[],particles=[],last=0,spawnClock=0;
+  var colors=['#e0a33b','#48a99a','#b86bd0','#e47769','#7a91df','#8ebd54'];
+  function rand(a,b){return a+Math.random()*(b-a)}
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    emitters=[
+      {x:rand(w*.08,w*.92),y:rand(h*.10,h*.88),r:rand(17,23),c:colors[Math.floor(rand(0,colors.length))],phase:rand(0,6.28)},
+      {x:rand(w*.08,w*.92),y:rand(h*.10,h*.88),r:rand(17,23),c:colors[Math.floor(rand(0,colors.length))],phase:rand(0,6.28)}
+    ];
+    particles=[];
+  }
+  function orb(x,y,r,color,alpha){
+    var g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.08,x,y,r);
+    g.addColorStop(0,'rgba(255,255,255,'+(alpha*.95)+')');
+    g.addColorStop(.22,color);
+    g.addColorStop(1,'rgba(20,20,35,'+(alpha*.55)+')');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,'+(alpha*.38)+')';ctx.lineWidth=1;ctx.stroke();
+  }
+  function spawn(e){
+    var a=rand(0,Math.PI*2),speed=rand(1.05,2.25),size=rand(3.2,7.2);
+    particles.push({x:e.x+Math.cos(a)*(e.r+4),y:e.y+Math.sin(a)*(e.r+4),
+      vx:Math.cos(a)*speed+rand(-.5,.5),vy:Math.sin(a)*speed+rand(-.5,.5),
+      r:size,rot:rand(0,6.28),spin:rand(-.035,.035),life:rand(700,1500),age:0,
+      shape:['circle','diamond','triangle','square'][Math.floor(rand(0,4))],
+      c:colors[Math.floor(rand(0,colors.length))]});
+  }
+  function drawParticle(p){
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    var g=ctx.createRadialGradient(-p.r*.35,-p.r*.4,1,0,0,p.r*1.5);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.25,p.c);g.addColorStop(1,'rgba(20,20,35,.75)');
+    ctx.fillStyle=g;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=.8;
+    ctx.beginPath();
+    if(p.shape==='circle')ctx.arc(0,0,p.r,0,Math.PI*2);
+    else if(p.shape==='diamond'){ctx.moveTo(0,-p.r*1.35);ctx.lineTo(p.r,0);ctx.lineTo(0,p.r*1.35);ctx.lineTo(-p.r,0);ctx.closePath()}
+    else if(p.shape==='triangle'){ctx.moveTo(0,-p.r*1.25);ctx.lineTo(p.r*1.1,p.r);ctx.lineTo(-p.r*1.1,p.r);ctx.closePath()}
+    else ctx.rect(-p.r*.8,-p.r*.8,p.r*1.6,p.r*1.6);
+    ctx.fill();ctx.stroke();ctx.restore();
+  }
+  function frame(t){
+    var dt=Math.min(32,t-last||16);last=t;
+    ctx.clearRect(0,0,w,h);
+    spawnClock+=dt;
+    if(spawnClock>125){spawnClock=0;emitters.forEach(function(e){if(particles.length<48)spawn(e)})}
+    emitters.forEach(function(e){
+      e.phase+=.006;
+      var pulse=1+Math.sin(e.phase)*.08;
+      ctx.save();ctx.strokeStyle=e.c+'88';ctx.lineWidth=1;
+      ctx.beginPath();ctx.arc(e.x,e.y,e.r*1.65*pulse,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(e.x,e.y,e.r*2.05,0,Math.PI*2);ctx.stroke();
+      orb(e.x,e.y,e.r*pulse,e.c,.78);ctx.restore();
+    });
+    particles=particles.filter(function(p){
+      p.age+=dt;p.x+=p.vx*dt*.055;p.y+=p.vy*dt*.055;p.rot+=p.spin*dt;
+      if(p.x-p.r<0){p.x=p.r;p.vx=Math.abs(p.vx)}
+      if(p.x+p.r>w){p.x=w-p.r;p.vx=-Math.abs(p.vx)}
+      if(p.y-p.r<0){p.y=p.r;p.vy=Math.abs(p.vy)}
+      if(p.y+p.r>h){p.y=h-p.r;p.vy=-Math.abs(p.vy)}
+      var fade=Math.min(1,(p.life-p.age)/260);
+      ctx.globalAlpha=Math.max(0,fade)*.86;drawParticle(p);ctx.globalAlpha=1;
+      return p.age<p.life;
+    });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(frame);
+})();
+</script>
+
 </body>
 </html>
