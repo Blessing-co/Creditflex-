@@ -125,3 +125,40 @@ button[class*="shadow-[0_3px_0_#141311]"] {
   header.fixed > div { padding-left: 16px; padding-right: 16px; }
   .cf-hero { padding: 24px 16px; }
 }
+
+
+/* Selectable Creditflex design collections. Preferences are stored per device. */
+.cf-design-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.cf-design-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:106px;padding:12px;border:1px solid var(--cf-line);border-radius:14px;background:var(--cf-paper);color:var(--cf-ink);text-align:left;transition:border-color .15s,box-shadow .15s,transform .15s}
+.cf-design-card.on{border:2px solid var(--cf-ink);box-shadow:0 0 0 3px rgba(23,23,21,.08)}
+.cf-design-card:focus-visible{outline:3px solid var(--cf-accent);outline-offset:2px}
+.cf-design-card:active{transform:scale(.985)}
+.cf-design-card b{font-size:13px;line-height:1.25}
+.cf-design-card small{font-size:11px;line-height:1.35;color:var(--cf-muted)}
+.cf-design-swatches{display:flex;gap:5px}
+.cf-design-swatches i{width:21px;height:21px;border-radius:7px;border:1px solid rgba(0,0,0,.12)}
+html[data-cf-design="canva"]{--cf-ink:#17191d;--cf-cream:#eceef1;--cf-paper:#fff;--cf-line:#d7dbe1;--cf-muted:#737985;--cf-accent:#858b95;--cf-accent-soft:#e1e4e9}
+html[data-cf-design="green"]{--cf-ink:#173c32;--cf-cream:#f5f7f4;--cf-paper:#fff;--cf-line:#dce5df;--cf-muted:#718078;--cf-accent:#5f927c;--cf-accent-soft:#e0ece5}
+html[data-cf-design="blue"]{--cf-ink:#183b63;--cf-cream:#f1f5f9;--cf-paper:#fff;--cf-line:#d9e2ed;--cf-muted:#687b91;--cf-accent:#5b91c8;--cf-accent-soft:#e0ebf7}
+html[data-cf-design="mocha"]{--cf-ink:#49372d;--cf-cream:#f4f0e9;--cf-paper:#fffdf9;--cf-line:#e4dbd0;--cf-muted:#84766b;--cf-accent:#a17a5b;--cf-accent-soft:#eee2d6}
+html[data-cf-design="amber"]{--cf-ink:#3f3425;--cf-cream:#f8f4eb;--cf-paper:#fffdf8;--cf-line:#e8dfcf;--cf-muted:#81745e;--cf-accent:#bd852e;--cf-accent-soft:#f3e8d1}
+html[data-cf-design="rose"]{--cf-ink:#512f35;--cf-cream:#f7f1f0;--cf-paper:#fffdfd;--cf-line:#eadcdd;--cf-muted:#8a7478;--cf-accent:#b66f78;--cf-accent-soft:#f2e1e3}
+html[data-cf-design] body{background:var(--cf-cream);color:var(--cf-ink)}
+html[data-cf-design] header.fixed{background:var(--cf-cream);border-color:var(--cf-line)}
+html[data-cf-design] .bg-surface{background-color:var(--cf-cream)}
+html[data-cf-design] .bg-surface-container-low{background-color:color-mix(in srgb,var(--cf-cream) 70%,var(--cf-ink) 4%)}
+html[data-cf-design] .bg-surface-container-high{background-color:color-mix(in srgb,var(--cf-cream) 55%,var(--cf-ink) 8%)}
+html[data-cf-design] .bg-surface-container-highest{background-color:color-mix(in srgb,var(--cf-cream) 40%,var(--cf-ink) 12%)}
+html[data-cf-design] .bg-surface-container-lowest,html[data-cf-design] .bg-white{background-color:var(--cf-paper)}
+html[data-cf-design] .border-outline-variant{border-color:var(--cf-line)}
+html[data-cf-design] .text-on-surface,html[data-cf-design] .text-primary,html[data-cf-design] .text-primary-container{color:var(--cf-ink)}
+html[data-cf-design] .text-on-surface-variant{color:var(--cf-muted)}
+html[data-cf-design] .bg-primary-container{background-color:var(--cf-ink)}
+html[data-cf-design] .bg-primary-fixed,html[data-cf-design] .bg-tertiary-fixed{background-color:var(--cf-accent-soft)}
+html[data-cf-design] .text-on-tertiary-fixed,html[data-cf-design] .text-tertiary-container{color:var(--cf-accent)}
+html[data-cf-design] #menuBtn{background:var(--cf-accent);color:#fff;border-color:var(--cf-ink)}
+html[data-cf-design] #menuPanel{background:var(--cf-paper);border-color:var(--cf-line)}
+html[data-cf-design] #view input:not([type=checkbox]):not([type=radio]),html[data-cf-design] #view select,html[data-cf-design] #view textarea{border-color:var(--cf-line)}
+html[data-cf-design="agility"] #menuBtn{color:#171715}
+html[data-cf-theme="dark"] .cf-design-card{background:#222;color:#f5f4ef;border-color:#444}
+@media(max-width:520px){.cf-design-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
