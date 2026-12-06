@@ -258,3 +258,71 @@ html[data-cf-design] .text-on-primary{color:#fff!important}
 /* Design picker itself previews the whole palette */
 html[data-cf-design] .cf-design-card{background:var(--cf-surface)!important;color:var(--cf-ink)!important;border-color:var(--cf-line)!important}
 html[data-cf-design] .cf-design-card.on{border-color:var(--cf-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--cf-accent) 18%,transparent)!important}
+
+
+/* Palette redesign v2 — varied full-screen colour systems, not recoloured buttons only. */
+:root{
+ --cf-page:#f2e7d7;--cf-header:#e8d3bd;--cf-nav:#314c46;--cf-surface:#f7eee3;--cf-surface-2:#dfc7ad;--cf-surface-3:#c8a98b;
+ --cf-ink:#263c37;--cf-muted:#64766d;--cf-line:#cbb49d;--cf-accent:#d85f3f;--cf-accent-strong:#a9402e;--cf-accent-soft:#f1c8a9;--cf-button-text:#fff;
+ --cf-input:#fff8ef;--cf-success-bg:#cfe2d0;--cf-success-text:#24563c;--cf-warning-bg:#f4d69c;--cf-warning-text:#694719;--cf-danger-bg:#f0c4bb;--cf-danger-text:#852f2c;
+}
+html[data-cf-design="agility"]{
+ --cf-page:#f0dfc8;--cf-header:#f5eadb;--cf-nav:#263f39;--cf-surface:#e5d0b6;--cf-surface-2:#c6a98a;--cf-surface-3:#a9b6a0;
+ --cf-ink:#263f39;--cf-muted:#65766b;--cf-line:#c4aa8d;--cf-accent:#d65d3e;--cf-accent-strong:#a63f2d;--cf-accent-soft:#f2c3a2;--cf-input:#fff4e7;--cf-button-text:#fff;
+}
+html[data-cf-design="canva"]{
+ --cf-page:#d8e3ef;--cf-header:#f2d8c7;--cf-nav:#344c78;--cf-surface:#dce8f5;--cf-surface-2:#c4d5eb;--cf-surface-3:#f0cbb5;
+ --cf-ink:#253b60;--cf-muted:#5c7190;--cf-line:#aebfd7;--cf-accent:#e66f55;--cf-accent-strong:#b94742;--cf-accent-soft:#f4c1aa;--cf-input:#f7f5f1;--cf-button-text:#fff;
+}
+html[data-cf-design="green"]{
+ --cf-page:#d6e5d8;--cf-header:#c1d6c8;--cf-nav:#214b3e;--cf-surface:#e8efe2;--cf-surface-2:#bfd6c1;--cf-surface-3:#94b9a6;
+ --cf-ink:#214b3e;--cf-muted:#547667;--cf-line:#a9c5b2;--cf-accent:#d2a34b;--cf-accent-strong:#a97828;--cf-accent-soft:#f0dfad;--cf-input:#f8f5e9;--cf-button-text:#243d32;
+}
+html[data-cf-design="blue"]{
+ --cf-page:#d8e6ed;--cf-header:#b8d0dd;--cf-nav:#214c68;--cf-surface:#e6f0f2;--cf-surface-2:#c0d9e1;--cf-surface-3:#91bdca;
+ --cf-ink:#21465e;--cf-muted:#55778b;--cf-line:#a9c9d3;--cf-accent:#e4a14d;--cf-accent-strong:#b66b2b;--cf-accent-soft:#f5d9a8;--cf-input:#f8fbf8;--cf-button-text:#263f4b;
+}
+html[data-cf-design="mocha"]{
+ --cf-page:#e5d2bf;--cf-header:#c9aa91;--cf-nav:#543b32;--cf-surface:#f0e2d1;--cf-surface-2:#d9bda4;--cf-surface-3:#b68e75;
+ --cf-ink:#49352e;--cf-muted:#80695d;--cf-line:#c5a58c;--cf-accent:#79917a;--cf-accent-strong:#4d7059;--cf-accent-soft:#c9ddc4;--cf-input:#fbf2e7;--cf-button-text:#fff;
+}
+html[data-cf-design="amber"]{
+ --cf-page:#f0dfb8;--cf-header:#e6c98d;--cf-nav:#60471f;--cf-surface:#f7edcf;--cf-surface-2:#ead49e;--cf-surface-3:#d6b66e;
+ --cf-ink:#4b3a20;--cf-muted:#806b43;--cf-line:#d7bd84;--cf-accent:#477b70;--cf-accent-strong:#2c5c54;--cf-accent-soft:#c9e0d6;--cf-input:#fff8e8;--cf-button-text:#fff;
+}
+html[data-cf-design="rose"]{
+ --cf-page:#ead4d7;--cf-header:#d9b9c1;--cf-nav:#633e55;--cf-surface:#f2e4e4;--cf-surface-2:#dfc1ca;--cf-surface-3:#c69eaf;
+ --cf-ink:#57374c;--cf-muted:#866a7a;--cf-line:#d2b0bd;--cf-accent:#658b83;--cf-accent-strong:#3e6a65;--cf-accent-soft:#cce1d8;--cf-input:#fff6f2;--cf-button-text:#fff;
+}
+/* Apply each palette to all major regions and nested panels. */
+html[data-cf-design] body{background:var(--cf-page)!important;color:var(--cf-ink)!important}
+html[data-cf-design] header.fixed{background:var(--cf-header)!important}
+html[data-cf-design] #menuPanel{background:var(--cf-nav)!important;color:#fff!important;border-color:var(--cf-line)!important}
+html[data-cf-design] #menuPanel button{color:#fff!important}
+html[data-cf-design] #view .bg-white,html[data-cf-design] #view [class~="bg-surface-container-lowest"]{background:var(--cf-surface)!important}
+html[data-cf-design] #view [class~="bg-surface-container-low"]{background:var(--cf-surface-2)!important}
+html[data-cf-design] #view [class~="bg-surface-container-high"],html[data-cf-design] #view [class~="bg-surface-container-highest"]{background:var(--cf-surface-3)!important}
+html[data-cf-design] #view [class~="bg-surface"]{background:var(--cf-page)!important}
+html[data-cf-design] #view section,html[data-cf-design] #view article{border-color:var(--cf-line)!important}
+html[data-cf-design] #view h1,html[data-cf-design] #view h2,html[data-cf-design] #view h3,html[data-cf-design] #view label,html[data-cf-design] #view .text-on-surface{color:var(--cf-ink)!important}
+html[data-cf-design] #view .text-on-surface-variant{color:var(--cf-muted)!important}
+html[data-cf-design] #view input:not([type=checkbox]):not([type=radio]),html[data-cf-design] #view select,html[data-cf-design] #view textarea{background:var(--cf-input)!important;color:var(--cf-ink)!important}
+html[data-cf-design] #view button.bg-primary-container{background:var(--cf-ink)!important;color:#fff!important}
+html[data-cf-design] #view button[class*="bg-[#FF7449]"],html[data-cf-design] #menuBtn{background:var(--cf-accent)!important;color:var(--cf-button-text)!important}
+html[data-cf-design] #view button[class*="bg-surface"]{background:var(--cf-surface-2)!important;color:var(--cf-ink)!important}
+/* A deliberate mix of pill, circular icon and clipped geometric action shapes. */
+html[data-cf-design] #view button{border-radius:999px;transition:transform .18s,filter .18s,box-shadow .18s}
+html[data-cf-design] #view button:active{transform:scale(.96)}
+html[data-cf-design] #view button .ms{border-radius:50%}
+html[data-cf-design] #menuBtn{border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+html[data-cf-design] #view .cf-design-card{border-radius:18px}
+html[data-cf-design] #view .cf-design-swatches i{border-radius:50%}
+html[data-cf-design] #view .bg-primary-container.rounded-xl{border-radius:24px 8px 24px 8px}
+html[data-cf-design] #view section.rounded-2xl:nth-of-type(3n){border-radius:8px 26px 8px 26px}
+html[data-cf-design] #view section.rounded-2xl:nth-of-type(3n+1){border-radius:26px 8px 26px 8px}
+html[data-cf-design] #view section.rounded-2xl:nth-of-type(3n+2){border-radius:22px}
+/* Decorative geometry is clipped behind content, never over controls. */
+html[data-cf-design] #view{position:relative;isolation:isolate}
+html[data-cf-design] #view:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:8px;right:2%;width:150px;height:150px;border-radius:50%;background:var(--cf-accent);opacity:.12}
+html[data-cf-design] #view:after{content:"";position:absolute;z-index:-1;pointer-events:none;top:120px;left:-28px;width:88px;height:88px;background:var(--cf-nav);opacity:.10;clip-path:polygon(50% 0,100% 100%,0 82%)}
+@media(max-width:600px){html[data-cf-design] #view:before{width:92px;height:92px;right:0}html[data-cf-design] #view:after{width:55px;height:55px}}
