@@ -630,3 +630,75 @@ html[data-cf-design] #view > nav{z-index:3}
   html[data-cf-design] #view:before,
   html[data-cf-design] #view:after{animation:none!important}
 }
+
+
+/* Edge-only floating shapes: keep the animation on the perimeter, never across the content. */
+html[data-cf-design] #view{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+html[data-cf-design] #view:before,
+html[data-cf-design] #view:after{
+  content:"";
+  position:absolute;
+  z-index:0!important;
+  pointer-events:none;
+  top:0;
+  left:0;
+  will-change:transform;
+}
+html[data-cf-design] #view:before{
+  width:clamp(20px,2.5vw,34px);
+  height:clamp(20px,2.5vw,34px);
+  border-radius:50%;
+  opacity:.42;
+  background:radial-gradient(circle at 30% 27%,#fff9 0 9%,var(--cf-accent) 34%,color-mix(in srgb,var(--cf-accent) 62%,#000) 100%);
+  box-shadow:
+    0 2px 5px #0003,
+    inset -3px -4px 7px #0004,
+    inset 2px 2px 5px #fff8,
+    0 0 0 9px color-mix(in srgb,var(--cf-accent) 9%,transparent);
+  animation:cfEdgeCircle 32s linear infinite;
+}
+html[data-cf-design] #view:after{
+  width:clamp(18px,2.1vw,29px);
+  height:clamp(18px,2.1vw,29px);
+  opacity:.34;
+  border-radius:7px;
+  background:linear-gradient(145deg,#fff9 0 12%,var(--cf-nav) 38%,color-mix(in srgb,var(--cf-nav) 65%,#000) 100%);
+  box-shadow:0 3px 7px #0003,inset -3px -3px 5px #0004,inset 2px 2px 4px #fff7;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  animation:cfEdgeDiamond 39s linear infinite;
+}
+html[data-cf-design] #view > *{position:relative;z-index:1}
+html[data-cf-design] #view > header,
+html[data-cf-design] #view > nav{z-index:3}
+@keyframes cfEdgeCircle{
+  0%{transform:translate(8px,8px)}
+  24.9%{transform:translate(calc(100% - 44px),8px)}
+  25%{transform:translate(calc(100% - 44px),8px)}
+  49.9%{transform:translate(calc(100% - 44px),calc(100% - 44px))}
+  50%{transform:translate(calc(100% - 44px),calc(100% - 44px))}
+  74.9%{transform:translate(8px,calc(100% - 44px))}
+  75%{transform:translate(8px,calc(100% - 44px))}
+  100%{transform:translate(8px,8px)}
+}
+@keyframes cfEdgeDiamond{
+  0%{transform:translate(calc(100% - 38px),calc(100% - 38px)) rotate(0deg)}
+  24.9%{transform:translate(8px,calc(100% - 38px)) rotate(90deg)}
+  25%{transform:translate(8px,calc(100% - 38px)) rotate(90deg)}
+  49.9%{transform:translate(8px,8px) rotate(180deg)}
+  50%{transform:translate(8px,8px) rotate(180deg)}
+  74.9%{transform:translate(calc(100% - 38px),8px) rotate(270deg)}
+  75%{transform:translate(calc(100% - 38px),8px) rotate(270deg)}
+  100%{transform:translate(calc(100% - 38px),calc(100% - 38px)) rotate(360deg)}
+}
+@media(max-width:600px){
+  html[data-cf-design] #view:before{width:21px;height:21px;opacity:.34}
+  html[data-cf-design] #view:after{width:18px;height:18px;opacity:.28}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-cf-design] #view:before,
+  html[data-cf-design] #view:after{animation:none!important}
+}
