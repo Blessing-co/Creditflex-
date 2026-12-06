@@ -548,3 +548,85 @@ html[data-cf-design] #view > nav{
   html[data-cf-design] #view:before,
   html[data-cf-design] #view:after{animation:none!important}
 }
+
+
+/* Smaller floating geometry that bounces around the view edges. */
+html[data-cf-design] #view{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+html[data-cf-design] #view:before,
+html[data-cf-design] #view:after{
+  content:"";
+  position:absolute;
+  z-index:0!important;
+  pointer-events:none;
+  top:0;
+  left:0;
+}
+html[data-cf-design] #view:before{
+  width:clamp(28px,4vw,54px);
+  height:clamp(28px,4vw,54px);
+  border-radius:50%;
+  opacity:.28;
+  background:var(--cf-accent);
+  box-shadow:
+    72px 48px 0 -10px var(--cf-nav),
+    168px 118px 0 -15px var(--cf-accent),
+    270px 32px 0 -18px var(--cf-nav),
+    390px 190px 0 -12px var(--cf-accent);
+  animation:cfCircleBounce 19s linear infinite alternate;
+}
+html[data-cf-design] #view:after{
+  width:clamp(24px,3.2vw,44px);
+  height:clamp(24px,3.2vw,44px);
+  opacity:.22;
+  border-radius:8px;
+  background:var(--cf-nav);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  box-shadow:0 0 0 0 transparent;
+  animation:cfPolygonBounce 24s linear infinite alternate;
+}
+html[data-cf-design] #view > *{
+  position:relative;
+  z-index:1;
+}
+html[data-cf-design] #view > header,
+html[data-cf-design] #view > nav{z-index:3}
+@keyframes cfCircleBounce{
+  0%{transform:translate3d(0,0,0)}
+  22%{transform:translate3d(76vw,0,0)}
+  48%{transform:translate3d(76vw,58vh,0)}
+  72%{transform:translate3d(4vw,58vh,0)}
+  100%{transform:translate3d(4vw,8vh,0)}
+}
+@keyframes cfPolygonBounce{
+  0%{transform:translate3d(76vw,8vh,0) rotate(0deg)}
+  25%{transform:translate3d(76vw,52vh,0) rotate(90deg)}
+  50%{transform:translate3d(8vw,52vh,0) rotate(180deg)}
+  75%{transform:translate3d(8vw,12vh,0) rotate(270deg)}
+  100%{transform:translate3d(76vw,8vh,0) rotate(360deg)}
+}
+@media(max-width:600px){
+  html[data-cf-design] #view:before{width:26px;height:26px;opacity:.22}
+  html[data-cf-design] #view:after{width:22px;height:22px;opacity:.18}
+  @keyframes cfCircleBounce{
+    0%{transform:translate3d(0,0,0)}
+    25%{transform:translate3d(78vw,0,0)}
+    50%{transform:translate3d(78vw,60vh,0)}
+    75%{transform:translate3d(2vw,60vh,0)}
+    100%{transform:translate3d(2vw,5vh,0)}
+  }
+  @keyframes cfPolygonBounce{
+    0%{transform:translate3d(78vw,5vh,0) rotate(0deg)}
+    25%{transform:translate3d(78vw,55vh,0) rotate(90deg)}
+    50%{transform:translate3d(2vw,55vh,0) rotate(180deg)}
+    75%{transform:translate3d(2vw,8vh,0) rotate(270deg)}
+    100%{transform:translate3d(78vw,5vh,0) rotate(360deg)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-cf-design] #view:before,
+  html[data-cf-design] #view:after{animation:none!important}
+}
