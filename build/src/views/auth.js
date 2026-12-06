@@ -4,7 +4,7 @@ function brand() {
 }
 function renderLogin(note) {
   $app.innerHTML = `
-  <main class="min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">
+  <main class="cf-hero min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">
     ${brand()}
     <section class="${C.card} p-5 shadow-lg">
       <h1 class="text-headline-lg-mobile text-on-surface">Creditflex Agents</h1>
@@ -53,7 +53,7 @@ function renderLogin(note) {
   };
 }
 function renderNewPassword() {
-  $app.innerHTML = `<main class="min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">${brand()}
+  $app.innerHTML = `<main class="cf-hero min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">${brand()}
     <section class="${C.card} p-5 shadow-lg">
       <h1 class="text-headline-lg-mobile text-on-surface">Choose a new password</h1>
       <p class="${C.mute} mt-1 mb-4">At least 6 characters.</p>
@@ -77,7 +77,7 @@ function renderNewPassword() {
 }
 function renderBlocked() {
   const pend = S.me.status === "pending";
-  $app.innerHTML = `<main class="min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">${brand()}
+  $app.innerHTML = `<main class="cf-hero min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">${brand()}
     <section class="${C.card} p-6 text-center shadow-lg">
       <div class="w-16 h-16 mx-auto rounded-full ${pend ? "bg-tertiary-fixed text-on-tertiary-fixed" : "bg-error-container text-on-error-container"} flex items-center justify-center">${ic(pend ? "hourglass_top" : "block", "text-[32px]")}</div>
       <h1 class="text-headline-lg-mobile mt-4">${pend ? "Waiting for approval" : "Account disabled"}</h1>

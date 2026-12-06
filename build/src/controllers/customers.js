@@ -2,8 +2,8 @@
 async function viewRegister() {
   const v = $("view"), mode = S.cmode || "find";
   v.innerHTML = `<h1 class="${C.h1}">Customers</h1>
-    <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-surface-container-high" role="tablist">
-      ${[["find", "Find & statement"], ["new", "New customer"]].map(([k, l]) => `<button type="button" role="tab" data-cm="${k}" aria-selected="${mode === k}" class="min-h-[44px] rounded-xl text-label-lg ${mode === k ? "bg-primary-container text-on-primary font-extrabold" : "text-on-surface-variant font-semibold"}">${l}</button>`).join("")}
+    <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container-high" role="tablist">
+      ${[["find", "Find & statement"], ["new", "New customer"]].map(([k, l]) => `<button type="button" role="tab" data-cm="${k}" aria-selected="${mode === k}" class="min-h-[44px] rounded-full text-label-lg ${mode === k ? "bg-primary-container text-on-primary font-extrabold" : "text-on-surface-variant font-semibold"}">${l}</button>`).join("")}
     </div><div id="cbody" class="space-y-4"></div>`;
   v.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { S.cmode = b.dataset.cm; viewRegister(); });
   return mode === "find" ? cfStatements() : cfRegisterForm();

@@ -1,26 +1,29 @@
+/* Design tokens copied from Promohub: cream 60%, petrol 30%, marigold 10%.
+   Token names stay the same so every screen keeps working; only the values changed. */
 module.exports = {
   content: ["./src/**/*.{html,js}"],
   theme: {
     extend: {
       colors: {
-        "background": "#F3ECDD", "surface": "#F3ECDD", "surface-bright": "#F3ECDD", "surface-dim": "#D3C9B3",
-        "surface-variant": "#E3D9C4", "surface-container-lowest": "#FBF7EE", "surface-container-low": "#EFE7D6",
-        "surface-container": "#EAE1CE", "surface-container-high": "#E3D9C4", "surface-container-highest": "#DCD1BA",
-        "on-surface": "#1D1B18", "on-surface-variant": "#5A5448", "on-background": "#1D1B18",
-        "outline": "#7A7366", "outline-variant": "#D9D0BC",
-        "primary": "#A9481F", "on-primary": "#ffffff", "primary-container": "#1D1B18", "on-primary-container": "#F0B491",
-        "primary-fixed": "#F2D9C8", "primary-fixed-dim": "#E0875A", "on-primary-fixed": "#3A1708",
-        "secondary": "#5A5448", "secondary-container": "#E3D9C4", "on-secondary-container": "#3A3732",
-        "secondary-fixed": "#E3D9C4", "on-secondary-fixed": "#1D1B18",
-        "tertiary": "#673d00", "tertiary-container": "#885200", "on-tertiary-container": "#ffd09f",
-        "tertiary-fixed": "#ffddbb", "on-tertiary-fixed": "#2b1700",
+        "background": "#F7F4EC", "surface": "#F7F4EC", "surface-bright": "#F7F4EC", "surface-dim": "#DDD6C2",
+        "surface-variant": "#EFEADB", "surface-container-lowest": "#FFFFFF", "surface-container-low": "#EFEADB",
+        "surface-container": "#EADFC2", "surface-container-high": "#E7DEC6", "surface-container-highest": "#DDD3B6",
+        "on-surface": "#1B2A2E", "on-surface-variant": "#55646A", "on-background": "#1B2A2E",
+        "outline": "#7C8B90", "outline-variant": "#DAD9D0",
+        "primary": "#17454F", "on-primary": "#ffffff", "primary-container": "#17454F", "on-primary-container": "#F3DFA2",
+        "primary-fixed": "#F3DFA2", "primary-fixed-dim": "#C98F14", "on-primary-fixed": "#1B2A2E",
+        "secondary": "#55646A", "secondary-container": "#E7DEC6", "on-secondary-container": "#1B2A2E",
+        "secondary-fixed": "#E7DEC6", "on-secondary-fixed": "#1B2A2E",
+        "tertiary": "#17454F", "tertiary-container": "#7A5500", "on-tertiary-container": "#F3DFA2",
+        "tertiary-fixed": "#EADFC2", "on-tertiary-fixed": "#1B2A2E",
         "error": "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a"
       },
-      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
-      fontFamily: { sans: ["Public Sans", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"] },
+      /* Promohub shapes: 26px cards, 18px inner tiles, pill buttons */
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.75rem", xl: "1.125rem", "2xl": "1.625rem", full: "9999px" },
+      fontFamily: { sans: ["Plus Jakarta Sans", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"] },
       fontSize: {
-        "headline-xl-mobile": ["26px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "800" }],
-        "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+        "headline-xl-mobile": ["26px", { lineHeight: "32px", letterSpacing: "-0.04em", fontWeight: "800" }],
+        "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" }],
         "headline-lg-mobile": ["20px", { lineHeight: "28px", fontWeight: "700" }],
         "title-md": ["18px", { lineHeight: "24px", fontWeight: "600" }],
         "currency-item": ["18px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "700" }],

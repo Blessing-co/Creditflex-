@@ -7,12 +7,12 @@ const ic = (n, cls = "") => `<span class="ms ${cls}" aria-hidden="true">${n}</sp
 const initials = n => String(n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
 const C = {
   h1: "text-headline-xl-mobile text-on-surface",
-  card: "bg-surface-container-lowest rounded-xl p-4 shadow-sm",
+  card: "bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant shadow-[0_8px_22px_rgba(23,69,79,0.08)]",
   lbl: "block text-label-lg text-on-surface mb-1.5",
-  inpBase: "w-full h-14 px-4 rounded-xl bg-surface text-on-surface shadow-inner focus:outline-none focus:ring-2 focus:ring-primary-container placeholder:text-on-surface-variant/60",
-  inp: "w-full h-14 px-4 rounded-xl bg-surface text-on-surface text-body-lg shadow-inner focus:outline-none focus:ring-2 focus:ring-primary-container placeholder:text-on-surface-variant/60",
-  btn: "w-full min-h-[54px] rounded-xl bg-primary-container text-on-primary text-label-lg flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] hover:bg-primary transition-all disabled:opacity-60",
-  btn2: "min-h-[44px] px-4 rounded-xl bg-surface-container-high text-primary text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-all",
+  inpBase: "w-full h-14 px-5 rounded-full bg-white border border-outline-variant text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container placeholder:text-on-surface-variant/60",
+  inp: "w-full h-14 px-5 rounded-full bg-white border border-outline-variant text-on-surface text-body-lg focus:outline-none focus:ring-2 focus:ring-primary-container placeholder:text-on-surface-variant/60",
+  btn: "w-full min-h-[54px] rounded-full bg-[#E0A526] text-[#1B2A2E] text-label-lg flex items-center justify-center gap-2 shadow-[0_12px_30px_rgba(23,69,79,0.14)] active:scale-[0.98] hover:bg-[#C98F14] transition-all disabled:opacity-60",
+  btn2: "min-h-[44px] px-4 rounded-full bg-surface-container-lowest border border-outline-variant text-primary text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-all",
   link: "min-h-[44px] px-2 text-primary-container text-label-lg underline",
   stat: "bg-surface-container-low rounded-xl p-3",
   mute: "text-body-md text-on-surface-variant"
