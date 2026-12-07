@@ -710,3 +710,21 @@ html[data-cf-design] #view > nav{z-index:3}
 html[data-cf-design] #view:before,
 html[data-cf-design] #view:after{display:none!important}
 @media(max-width:600px){#cf-gamefield{opacity:.58!important}}
+
+
+/* Creditflex UX refinement — restrained, accessible colour systems. */
+:root{--cf-page:#FDFBF6;--cf-card:#FFFFFF;--cf-ink:#17191D;--cf-muted:#62666D;--cf-line:#E5E5E2}
+html[data-cf-accent] body{background:var(--cf-page)!important}
+html[data-cf-accent] #view .bg-surface,html[data-cf-accent] #view .bg-surface-container-lowest{background:var(--cf-card)!important}
+html[data-cf-accent] #view .border-outline-variant{border-color:var(--cf-line)!important}
+html[data-cf-accent] #view .text-on-surface{color:var(--cf-ink)!important}
+html[data-cf-accent] #view .text-on-surface-variant{color:var(--cf-muted)!important}
+html[data-cf-accent] #view section{border-radius:18px;box-shadow:0 2px 12px rgba(20,25,30,.045)}
+#menuBtn{background:var(--cf-a,#30343B)!important;color:#fff!important;border:1px solid transparent!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important}
+#menuPanel{border:1px solid var(--cf-line)!important;box-shadow:0 16px 44px rgba(15,20,25,.16)!important}
+.cf-sw{width:46px;height:46px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cf-sw.on{box-shadow:0 0 0 2px var(--cf-card),0 0 0 4px var(--cf-a)}
+.cf-seg button{transition:background .18s ease,color .18s ease}
+#view button:focus-visible,#menuPanel button:focus-visible{outline:3px solid var(--cf-a);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#view section{transition:box-shadow .18s ease,transform .18s ease}#view section:focus-within{box-shadow:0 5px 22px rgba(20,25,30,.075)}}
+@media(max-width:600px){#view{padding-bottom:max(2rem,env(safe-area-inset-bottom))}#view section{border-radius:16px}}
