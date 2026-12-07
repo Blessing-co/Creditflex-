@@ -704,12 +704,9 @@ html[data-cf-design] #view > nav{z-index:3}
 }
 
 
-/* Arcade particle layer: canvas sits beneath app controls and content. */
-#cf-gamefield{z-index:0!important;mix-blend-mode:multiply;opacity:.88!important}
-#app{position:relative;z-index:1;background:transparent}
-html[data-cf-design] #view:before,
-html[data-cf-design] #view:after{display:none!important}
-@media(max-width:600px){#cf-gamefield{opacity:.58!important}}
+/* Visible ambient motion layer. The canvas is transparent and never intercepts clicks. */
+#cf-gamefield{z-index:2!important;opacity:.34!important;mix-blend-mode:multiply;pointer-events:none!important}
+@media(max-width:600px){#cf-gamefield{opacity:.28!important}}
 
 
 /* Creditflex UX refinement — restrained, accessible colour systems. */
