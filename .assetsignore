@@ -1,0 +1,7 @@
+.git/
+.github/
+build/
+supabase/
+README.md
+CONTRIBUTORS.md
+.gitignore
