@@ -63,3 +63,6 @@ build/src/
 - **Add a page:** write `controllers/mypage.js` with a `viewMyPage()` function, add its path to `ORDER` in build.js, and add one line to `ROUTES` in routes.js. The build stops with a clear message if a source file is not listed.
 - **Open a page from code:** `go("pay")`. The Back button and the on-screen Back bar follow `ROUTES[...].parent` and the browser history.
 - Rule: controllers never talk to Supabase directly. They call a model, e.g. `Payments.record(...)`, `Customers.register(...)`, `Staff.all()`. To change a query, change it once in `models/`.
+
+
+<!-- Cloudflare Pages production branch is cloudflare-trial; this commit also verifies automatic deployments. -->
