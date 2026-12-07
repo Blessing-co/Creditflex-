@@ -625,10 +625,17 @@ function renderBlocked() {
 /* ===== controllers/session.js ===== */
 /* CONTROLLER: start-up, loading the signed-in person, sign-out. */
 async function boot() {
-  const { data: { session } } = await Auth.getSession();
-  if (!session) { let m; try { m = HASHERR ? decodeURIComponent(HASHERR) + ". Tap Forgot password to get a new link." : undefined; } catch (e) {} if (HASHERR) history.replaceState(null, "", location.pathname); return renderLogin(m); }
-  if (S.recovery) return renderNewPassword();
-  await loadMe();
+  try {
+    const { data: { session } } = await Auth.getSession();
+    if (!session) { let m; try { m = HASHERR ? decodeURIComponent(HASHERR) + ". Tap Forgot password to get a new link." : undefined; } catch (e) {} if (HASHERR) history.replaceState(null, "", location.pathname); return renderLogin(m); }
+    if (S.recovery) return renderNewPassword();
+    await loadMe();
+  } catch (e) {
+    console.error("Creditflex startup failed:", e);
+    const message = typeof cfErr === "function" ? cfErr(e) : "Creditflex could not connect to its service.";
+    $app.innerHTML = `<main class="cf-hero min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-5"><div class="text-center"><div class="text-headline-lg text-on-surface">Creditflex could not start</div><p class="mt-2 text-body-md text-on-surface-variant">${esc(message)}</p><p class="mt-2 text-body-sm text-on-surface-variant">Check your connection and try again. If this continues, the service may be temporarily unavailable.</p><button id="cf-start-retry" class="${C.btn} w-full mt-4" type="button">Try again</button></div></main>`;
+    const retry = document.getElementById("cf-start-retry"); if (retry) retry.onclick = () => { retry.disabled = true; retry.textContent = "Trying…"; boot(); };
+  }
 }
 async function loadMe() {
   const { data: { user } } = await Auth.getUser();

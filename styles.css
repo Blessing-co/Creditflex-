@@ -104,7 +104,7 @@ button.bg-\[\#FF7449\], button[class*="bg-[#FF7449]"] {
 button[class*="shadow-[0_3px_0_#141311]"] {
   border-color: var(--cf-ink);
 }
-.cf-hero { background: var(--cf-cream); }
+.cf-hero { background: transparent; }
 .cf-hero > section {
   border: 1px solid var(--cf-line);
   border-radius: 22px;
@@ -705,8 +705,8 @@ html[data-cf-design] #view > nav{z-index:3}
 
 
 /* Arcade particle layer: canvas sits beneath app controls and content. */
-#cf-gamefield{z-index:0!important;mix-blend-mode:multiply}
-#app{position:relative;z-index:1}
+#cf-gamefield{z-index:0!important;mix-blend-mode:multiply;opacity:.88!important}
+#app{position:relative;z-index:1;background:transparent}
 html[data-cf-design] #view:before,
 html[data-cf-design] #view:after{display:none!important}
 @media(max-width:600px){#cf-gamefield{opacity:.58!important}}
