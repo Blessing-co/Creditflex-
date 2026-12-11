@@ -94,42 +94,47 @@ async function viewPay() {
       e.preventDefault(); const b = $("pb"); busy(b, true);
       const amount = Number($("amt").value);
       const paymentDate = S.me.role==="admin" && $("pd") ? $("pd").value : today();
+      const what = "pay:" + cfDupKey(r, amount, paymentDate);
+      const saveDone = async id => {
+        cfTryDone(what); busy(b, false);
+        const who = r.customer_name;
+        S.selPurchase = null; await viewPay();
+        say("top", `Payment of ${money(amount)} from ${who} saved.`, true); cfBuzz();
+        if (id) cfSmsButton(id, who);
+      };
+      const queueIt = () => queueCreditflexPayment({ id: cfTryId(what), purchase_id: r.purchase_id, customer_id:r.customer_id, product_id:r.product_id, amount, paid_on: paymentDate, collected_by: S.me.id, customer_name: r.customer_name, product_name: r.product_name });
       if (!navigator.onLine) {
         if((cfIsRecentDuplicate(r,cfRecent)||await cfHasQueuedDuplicate(r))&&!cfDupAck(r,amount,paymentDate)){busy(b,false);return cfDupAsk(r,amount,paymentDate);}
-        const queued = await queueCreditflexPayment({ purchase_id: r.purchase_id, customer_id:r.customer_id, product_id:r.product_id, amount, paid_on: paymentDate, collected_by: S.me.id, customer_name: r.customer_name, product_name: r.product_name });
+        const queued = await queueIt();
         busy(b, false);
         if (!queued) return say("pm", "Could not save this payment on this device. Keep the app open and try again.");
-        const who = r.customer_name;
+        cfTryDone(what);
         S.selPurchase = null; await viewPay();
         say("top", "Payment queued on this phone. It is NOT yet recorded on the server. It will sync when internet returns.", true);
         return;
       }
+      /* an earlier try may have reached the server even though no reply came back */
+      const earlier = cfTryPeek(what);
+      if (earlier) { const found = await Payments.findByOfflineId(earlier); if (found.data) return saveDone(found.data.id); }
       const duplicateCheck=await Payments.duplicateToday(r.customer_id,r.product_id);
       if(duplicateCheck.error){busy(b,false);return say("pm",cfErr(duplicateCheck.error));}
       if(duplicateCheck.data&&!cfDupAck(r,amount,paymentDate)){busy(b,false);return cfDupAsk(r,amount,paymentDate);}
-      const offlineId = cfUuid();
-      let { data: saved, error } = await Payments.record({ purchase_id: r.purchase_id, amount, paid_on: paymentDate, collected_by: S.me.id, offline_submission_id: offlineId }, true);
-      if (error && /offline_submission_id|column/i.test(error.message || "")) {
-        ({ data: saved, error } = await Payments.record({ purchase_id: r.purchase_id, amount, paid_on: paymentDate, collected_by: S.me.id }, false));
-      }
-      busy(b, false);
+      const offlineId = cfTryId(what);
+      const { data: saved, error } = await Payments.record({ purchase_id: r.purchase_id, amount, paid_on: paymentDate, collected_by: S.me.id, offline_submission_id: offlineId });
       if (error) {
+        const found = await Payments.findByOfflineId(offlineId);
+        if (found.data) return saveDone(found.data.id);
         const networkFailure = !navigator.onLine || /failed to fetch|network|load failed|timeout|connection/i.test(error.message || "");
-        if (networkFailure) {
-          const queued = await queueCreditflexPayment({ purchase_id: r.purchase_id, customer_id:r.customer_id, product_id:r.product_id, amount, paid_on: paymentDate, collected_by: S.me.id, customer_name: r.customer_name, product_name: r.product_name });
-          if (queued) {
-            const who = r.customer_name;
-            S.selPurchase = null; await viewPay();
-            say("top", "Connection failed. Payment queued on this phone; it is NOT yet recorded on the server. It will sync when internet returns.", true);
-            return;
-          }
+        if (networkFailure && await queueIt()) {
+          cfTryDone(what); busy(b, false);
+          S.selPurchase = null; await viewPay();
+          say("top", "Connection failed. Payment queued on this phone; it is NOT yet confirmed on the server. It will sync when internet returns.", true);
+          return;
         }
+        busy(b, false);
         return say("pm", cfErr(error));
       }
-      const who = r.customer_name;
-      S.selPurchase = null; await viewPay();
-      say("top", `Payment of ${money(amount)} from ${who} saved.`, true); cfBuzz();
-      if (saved && saved.id) cfSmsButton(saved.id, who);
+      await saveDone(saved && saved.id);
     };
   };
   $("q").oninput = draw;

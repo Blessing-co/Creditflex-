@@ -13,6 +13,12 @@ async function cfCachedRecent(){return S.me?cfCacheGet("recent:"+S.me.id):null;}
 function cfIsRecentDuplicate(row,recent){const day=today();return (recent||[]).some(p=>Number(p.customer_id)===Number(row.customer_id)&&Number(p.product_id)===Number(row.product_id)&&new Date(p.created_at).toLocaleDateString("en-CA")===day);}
 async function cfHasQueuedDuplicate(row){const rows=await cfAll();return rows.some(p=>p.collected_by===S.me.id&&Number(p.customer_id)===Number(row.customer_id)&&Number(p.product_id)===Number(row.product_id)&&new Date(p.queued_at).toLocaleDateString("en-CA")===today());}
 Object.assign(window,{cfRead,cfUuid,cfCacheLedger,cfCachedLedger,cfCacheRecent,cfCachedRecent,cfIsRecentDuplicate,cfHasQueuedDuplicate,cfAll});
+/* One ID per submission, kept until we know the outcome, so a retry (even after the app restarts) is never saved twice. */
+const cfTries={};
+const cfTryKey=what=>"cf-try:"+(S.me?S.me.id:"")+":"+what;
+function cfTryPeek(what){const k=cfTryKey(what);try{return localStorage.getItem(k)||cfTries[k]||null;}catch(e){return cfTries[k]||null;}}
+function cfTryId(what){const old=cfTryPeek(what);if(old)return old;const k=cfTryKey(what),id=cfUuid();cfTries[k]=id;try{localStorage.setItem(k,id);}catch(e){}return id;}
+function cfTryDone(what){const k=cfTryKey(what);delete cfTries[k];try{localStorage.removeItem(k);}catch(e){}}
 window.queueCreditflexRegistration=async function(row){try{await cfPut({id:cfUuid(),kind:"register",owner:S.me.id,...row,queued_at:new Date().toISOString(),status:"pending"});return true;}catch(x){console.error("Offline queue error",x);return false;}};
 window.queueCreditflexPayment=async function(row){try{await cfPut({id:cfUuid(),...row,queued_at:new Date().toISOString(),status:"pending"});return true;}catch(e){console.error("Offline queue error",e);return false;}};
 async function cfSyncInner(){

@@ -34,14 +34,14 @@ async function cfRegisterForm() {
   $("rf").onsubmit = async e => {
     e.preventDefault(); const b = $("rb"); busy(b, true);
     const args = { p_full_name: $("n").value, p_phone: $("p").value, p_location: $("l").value, p_product_id: Number($("pr").value), p_plan_id: Number($("pl").value) };
-    const subId = cfUuid();
-    const keep = async () => { const pr = prods.find(x => x.id == args.p_product_id); const ok = await queueCreditflexRegistration({ id: subId, ...args, product_label: pr ? pr.name : "" }); busy(b, false); if (ok) { $("rf").reset(); preview(); say("rm", "No internet. Customer saved on this phone and will be registered when you are online. Record their payments after that.", true); } else say("rm", "Could not save on this phone. Try again when online."); };
+    const what = "reg:" + JSON.stringify(args), subId = cfTryId(what);
+    const keep = async () => { const pr = prods.find(x => x.id == args.p_product_id); const ok = await queueCreditflexRegistration({ id: subId, ...args, product_label: pr ? pr.name : "" }); busy(b, false); if (ok) { cfTryDone(what); $("rf").reset(); preview(); say("rm", "No internet. Customer saved on this phone and will be registered when you are online. Record their payments after that.", true); } else say("rm", "Could not save on this phone. Try again when online."); };
     if (!navigator.onLine) return keep();
     const { error } = await Customers.register(args, subId);
     if (error && /failed to fetch|network|load failed|timeout|connection|fetch/i.test(String(error.message || ""))) return keep();
     busy(b, false);
     if (error) return say("rm", cfErr(error));
-    $("rf").reset(); preview(); say("rm", "Customer registered. You can now record their payments.", true);
+    cfTryDone(what); $("rf").reset(); preview(); say("rm", "Customer registered. You can now record their payments.", true);
   };
 }
 

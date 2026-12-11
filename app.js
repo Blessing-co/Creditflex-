@@ -1,6 +1,6 @@
 /* ===== core/config.js ===== */
 /* Settings that never change while the app runs. */
-const APP_BUILD = "2026-12-06 22:29";   // filled in by build.js
+const APP_BUILD = "2026-12-11 01:24";   // filled in by build.js
 const SUPABASE_URL = "https://dsjuwmtojudcaulfqmyp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pSzeeh2eHthcVfL7ZQzZug_xmdN9t2a";
 const RECOVERY = /type=recovery/.test(location.hash);
@@ -285,7 +285,7 @@ const Customers = {
 /* ===== models/payments.js ===== */
 /* MODEL: payments: recording, reviewing, reversing and listing. */
 const Payments = {
-  record: (row, withOfflineId) => sb.from("payments").insert(withOfflineId ? row : { purchase_id: row.purchase_id, amount: row.amount, paid_on: row.paid_on, collected_by: row.collected_by }).select("id").maybeSingle(),
+  record: row => sb.from("payments").insert(row).select("id").maybeSingle(),
   insertRaw: payload => sb.from("payments").insert(payload),
   findByOfflineId: id => sb.from("payments").select("id").eq("offline_submission_id", id).maybeSingle(),
   duplicateToday: (customerId, productId) => sb.rpc("check_recent_payment_duplicate", { p_customer_id: customerId, p_product_id: productId }),
@@ -363,6 +363,12 @@ async function cfCachedRecent(){return S.me?cfCacheGet("recent:"+S.me.id):null;}
 function cfIsRecentDuplicate(row,recent){const day=today();return (recent||[]).some(p=>Number(p.customer_id)===Number(row.customer_id)&&Number(p.product_id)===Number(row.product_id)&&new Date(p.created_at).toLocaleDateString("en-CA")===day);}
 async function cfHasQueuedDuplicate(row){const rows=await cfAll();return rows.some(p=>p.collected_by===S.me.id&&Number(p.customer_id)===Number(row.customer_id)&&Number(p.product_id)===Number(row.product_id)&&new Date(p.queued_at).toLocaleDateString("en-CA")===today());}
 Object.assign(window,{cfRead,cfUuid,cfCacheLedger,cfCachedLedger,cfCacheRecent,cfCachedRecent,cfIsRecentDuplicate,cfHasQueuedDuplicate,cfAll});
+/* One ID per submission, kept until we know the outcome, so a retry (even after the app restarts) is never saved twice. */
+const cfTries={};
+const cfTryKey=what=>"cf-try:"+(S.me?S.me.id:"")+":"+what;
+function cfTryPeek(what){const k=cfTryKey(what);try{return localStorage.getItem(k)||cfTries[k]||null;}catch(e){return cfTries[k]||null;}}
+function cfTryId(what){const old=cfTryPeek(what);if(old)return old;const k=cfTryKey(what),id=cfUuid();cfTries[k]=id;try{localStorage.setItem(k,id);}catch(e){}return id;}
+function cfTryDone(what){const k=cfTryKey(what);delete cfTries[k];try{localStorage.removeItem(k);}catch(e){}}
 window.queueCreditflexRegistration=async function(row){try{await cfPut({id:cfUuid(),kind:"register",owner:S.me.id,...row,queued_at:new Date().toISOString(),status:"pending"});return true;}catch(x){console.error("Offline queue error",x);return false;}};
 window.queueCreditflexPayment=async function(row){try{await cfPut({id:cfUuid(),...row,queued_at:new Date().toISOString(),status:"pending"});return true;}catch(e){console.error("Offline queue error",e);return false;}};
 async function cfSyncInner(){
@@ -809,42 +815,47 @@ async function viewPay() {
       e.preventDefault(); const b = $("pb"); busy(b, true);
       const amount = Number($("amt").value);
       const paymentDate = S.me.role==="admin" && $("pd") ? $("pd").value : today();
+      const what = "pay:" + cfDupKey(r, amount, paymentDate);
+      const saveDone = async id => {
+        cfTryDone(what); busy(b, false);
+        const who = r.customer_name;
+        S.selPurchase = null; await viewPay();
+        say("top", `Payment of ${money(amount)} from ${who} saved.`, true); cfBuzz();
+        if (id) cfSmsButton(id, who);
+      };
+      const queueIt = () => queueCreditflexPayment({ id: cfTryId(what), purchase_id: r.purchase_id, customer_id:r.customer_id, product_id:r.product_id, amount, paid_on: paymentDate, collected_by: S.me.id, customer_name: r.customer_name, product_name: r.product_name });
       if (!navigator.onLine) {
         if((cfIsRecentDuplicate(r,cfRecent)||await cfHasQueuedDuplicate(r))&&!cfDupAck(r,amount,paymentDate)){busy(b,false);return cfDupAsk(r,amount,paymentDate);}
-        const queued = await queueCreditflexPayment({ purchase_id: r.purchase_id, customer_id:r.customer_id, product_id:r.product_id, amount, paid_on: paymentDate, collected_by: S.me.id, customer_name: r.customer_name, product_name: r.product_name });
+        const queued = await queueIt();
         busy(b, false);
         if (!queued) return say("pm", "Could not save this payment on this device. Keep the app open and try again.");
-        const who = r.customer_name;
+        cfTryDone(what);
         S.selPurchase = null; await viewPay();
         say("top", "Payment queued on this phone. It is NOT yet recorded on the server. It will sync when internet returns.", true);
         return;
       }
+      /* an earlier try may have reached the server even though no reply came back */
+      const earlier = cfTryPeek(what);
+      if (earlier) { const found = await Payments.findByOfflineId(earlier); if (found.data) return saveDone(found.data.id); }
       const duplicateCheck=await Payments.duplicateToday(r.customer_id,r.product_id);
       if(duplicateCheck.error){busy(b,false);return say("pm",cfErr(duplicateCheck.error));}
       if(duplicateCheck.data&&!cfDupAck(r,amount,paymentDate)){busy(b,false);return cfDupAsk(r,amount,paymentDate);}
-      const offlineId = cfUuid();
-      let { data: saved, error } = await Payments.record({ purchase_id: r.purchase_id, amount, paid_on: paymentDate, collected_by: S.me.id, offline_submission_id: offlineId }, true);
-      if (error && /offline_submission_id|column/i.test(error.message || "")) {
-        ({ data: saved, error } = await Payments.record({ purchase_id: r.purchase_id, amount, paid_on: paymentDate, collected_by: S.me.id }, false));
-      }
-      busy(b, false);
+      const offlineId = cfTryId(what);
+      const { data: saved, error } = await Payments.record({ purchase_id: r.purchase_id, amount, paid_on: paymentDate, collected_by: S.me.id, offline_submission_id: offlineId });
       if (error) {
+        const found = await Payments.findByOfflineId(offlineId);
+        if (found.data) return saveDone(found.data.id);
         const networkFailure = !navigator.onLine || /failed to fetch|network|load failed|timeout|connection/i.test(error.message || "");
-        if (networkFailure) {
-          const queued = await queueCreditflexPayment({ purchase_id: r.purchase_id, customer_id:r.customer_id, product_id:r.product_id, amount, paid_on: paymentDate, collected_by: S.me.id, customer_name: r.customer_name, product_name: r.product_name });
-          if (queued) {
-            const who = r.customer_name;
-            S.selPurchase = null; await viewPay();
-            say("top", "Connection failed. Payment queued on this phone; it is NOT yet recorded on the server. It will sync when internet returns.", true);
-            return;
-          }
+        if (networkFailure && await queueIt()) {
+          cfTryDone(what); busy(b, false);
+          S.selPurchase = null; await viewPay();
+          say("top", "Connection failed. Payment queued on this phone; it is NOT yet confirmed on the server. It will sync when internet returns.", true);
+          return;
         }
+        busy(b, false);
         return say("pm", cfErr(error));
       }
-      const who = r.customer_name;
-      S.selPurchase = null; await viewPay();
-      say("top", `Payment of ${money(amount)} from ${who} saved.`, true); cfBuzz();
-      if (saved && saved.id) cfSmsButton(saved.id, who);
+      await saveDone(saved && saved.id);
     };
   };
   $("q").oninput = draw;
@@ -908,14 +919,14 @@ async function cfRegisterForm() {
   $("rf").onsubmit = async e => {
     e.preventDefault(); const b = $("rb"); busy(b, true);
     const args = { p_full_name: $("n").value, p_phone: $("p").value, p_location: $("l").value, p_product_id: Number($("pr").value), p_plan_id: Number($("pl").value) };
-    const subId = cfUuid();
-    const keep = async () => { const pr = prods.find(x => x.id == args.p_product_id); const ok = await queueCreditflexRegistration({ id: subId, ...args, product_label: pr ? pr.name : "" }); busy(b, false); if (ok) { $("rf").reset(); preview(); say("rm", "No internet. Customer saved on this phone and will be registered when you are online. Record their payments after that.", true); } else say("rm", "Could not save on this phone. Try again when online."); };
+    const what = "reg:" + JSON.stringify(args), subId = cfTryId(what);
+    const keep = async () => { const pr = prods.find(x => x.id == args.p_product_id); const ok = await queueCreditflexRegistration({ id: subId, ...args, product_label: pr ? pr.name : "" }); busy(b, false); if (ok) { cfTryDone(what); $("rf").reset(); preview(); say("rm", "No internet. Customer saved on this phone and will be registered when you are online. Record their payments after that.", true); } else say("rm", "Could not save on this phone. Try again when online."); };
     if (!navigator.onLine) return keep();
     const { error } = await Customers.register(args, subId);
     if (error && /failed to fetch|network|load failed|timeout|connection|fetch/i.test(String(error.message || ""))) return keep();
     busy(b, false);
     if (error) return say("rm", cfErr(error));
-    $("rf").reset(); preview(); say("rm", "Customer registered. You can now record their payments.", true);
+    cfTryDone(what); $("rf").reset(); preview(); say("rm", "Customer registered. You can now record their payments.", true);
   };
 }
 
@@ -1510,6 +1521,12 @@ window.viewCreditflexBulk = async function () {
 
   $("bk-save").onclick = async () => {
     if (saving) return;
+    saving = true; busy($("bk-save"), true);
+    /* re-read the catalogue first: a batch whose reply was lost may already be saved */
+    const fresh = await Products.allForBulk();
+    saving = false; busy($("bk-save"), false);
+    if (fresh.error) return say("bk-msg", cfErr(fresh.error));
+    existing.clear(); (fresh.data || []).forEach(p => existing.set(norm(p.name), p));
     const todo = rows.map((r, i) => ({ r, k: statusOf(r, i)[0] }));
     if (todo.some(x => x.k === "err")) { paintChips(); return say("bk-msg", "Fix the rows marked in red first (every product needs a name and a price)."); }
     const news = todo.filter(x => x.k === "new").map(x => x.r), upds = todo.filter(x => x.k === "upd").map(x => x.r);
@@ -1537,6 +1554,8 @@ window.viewCreditflexBulk = async function () {
         const payload = chunk.map(r => ({ name: r.name, price: r.price, in_stock: r.in_stock, image_url: r.url || null }));
         const b = await Products.insertMany(payload);
         if (!b.error) { chunk.forEach(r => saved.add(r.id)); result.added += chunk.length; continue; }
+        /* no reply is not a "no": do not send the same products again one by one */
+        if (/failed to fetch|network|load failed|timeout|connection/i.test(b.error.message || "")) { result.failed += chunk.length; continue; }
         for (const r of chunk) {
           const one = await Products.insertOne({ name: r.name, price: r.price, in_stock: r.in_stock, image_url: r.url || null });
           if (one.error) { r.err = cfErr(one.error); result.failed++; } else { saved.add(r.id); result.added++; }

@@ -1,6 +1,6 @@
 /* MODEL: payments: recording, reviewing, reversing and listing. */
 const Payments = {
-  record: (row, withOfflineId) => sb.from("payments").insert(withOfflineId ? row : { purchase_id: row.purchase_id, amount: row.amount, paid_on: row.paid_on, collected_by: row.collected_by }).select("id").maybeSingle(),
+  record: row => sb.from("payments").insert(row).select("id").maybeSingle(),
   insertRaw: payload => sb.from("payments").insert(payload),
   findByOfflineId: id => sb.from("payments").select("id").eq("offline_submission_id", id).maybeSingle(),
   duplicateToday: (customerId, productId) => sb.rpc("check_recent_payment_duplicate", { p_customer_id: customerId, p_product_id: productId }),

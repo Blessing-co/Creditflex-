@@ -204,6 +204,12 @@ window.viewCreditflexBulk = async function () {
 
   $("bk-save").onclick = async () => {
     if (saving) return;
+    saving = true; busy($("bk-save"), true);
+    /* re-read the catalogue first: a batch whose reply was lost may already be saved */
+    const fresh = await Products.allForBulk();
+    saving = false; busy($("bk-save"), false);
+    if (fresh.error) return say("bk-msg", cfErr(fresh.error));
+    existing.clear(); (fresh.data || []).forEach(p => existing.set(norm(p.name), p));
     const todo = rows.map((r, i) => ({ r, k: statusOf(r, i)[0] }));
     if (todo.some(x => x.k === "err")) { paintChips(); return say("bk-msg", "Fix the rows marked in red first (every product needs a name and a price)."); }
     const news = todo.filter(x => x.k === "new").map(x => x.r), upds = todo.filter(x => x.k === "upd").map(x => x.r);
@@ -231,6 +237,8 @@ window.viewCreditflexBulk = async function () {
         const payload = chunk.map(r => ({ name: r.name, price: r.price, in_stock: r.in_stock, image_url: r.url || null }));
         const b = await Products.insertMany(payload);
         if (!b.error) { chunk.forEach(r => saved.add(r.id)); result.added += chunk.length; continue; }
+        /* no reply is not a "no": do not send the same products again one by one */
+        if (/failed to fetch|network|load failed|timeout|connection/i.test(b.error.message || "")) { result.failed += chunk.length; continue; }
         for (const r of chunk) {
           const one = await Products.insertOne({ name: r.name, price: r.price, in_stock: r.in_stock, image_url: r.url || null });
           if (one.error) { r.err = cfErr(one.error); result.failed++; } else { saved.add(r.id); result.added++; }
