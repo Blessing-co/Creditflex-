@@ -2,13 +2,55 @@
 function brand() {
   return `<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-md">${ic("payments", "fill text-[26px]")}</div><div class="leading-tight"><div class="text-headline-lg text-on-surface">Creditflex</div><div class="text-label-md text-on-surface-variant uppercase">Agent portal</div></div></div>`;
 }
+/* Liquid swap between sign in and sign up: a wave floods the card, the form changes underneath, the wave drains away. */
+function cfLiquid(change) {
+  const card = () => document.querySelector(".cf-auth");
+  if (!card() || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+  if (document.querySelector(".cf-liquid")) return;
+  const box = document.createElement("div");
+  box.className = "cf-liquid";
+  box.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#B83B14"/><path fill="#141311"/></svg>`;
+  const [back, front] = box.querySelectorAll("path");
+  const fit = () => { const r = card().getBoundingClientRect(); Object.assign(box.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }); };
+  /* level: how far down the liquid's edge is (0 to 100); the ripple is strongest mid-way */
+  const edge = (level, amp, phase) => {
+    let d = "";
+    for (let x = 0; x <= 100; x += 5) d += ` L${x} ${(level + amp * Math.sin((x / 100) * Math.PI * 2 + phase)).toFixed(2)}`;
+    return d;
+  };
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const HALF = 500;
+  let start, swapped = false;
+  fit(); document.body.appendChild(box);
+  const frame = now => {
+    if (start === undefined) start = now;
+    const t = now - start;
+    if (t >= HALF && !swapped) { swapped = true; change(); if (!card()) return box.remove(); card().classList.add("cf-in"); fit(); }
+    const p = ease(Math.min(1, swapped ? (t - HALF) / HALF : t / HALF));
+    const amp = 9 * Math.sin(Math.PI * p);
+    [[back, 6, 1.6], [front, 0, 0]].forEach(([path, lead, shift]) => {
+      const l = swapped ? lead : -lead; /* orange layer runs ahead on the way in and trails on the way out */
+      const level = -20 + p * 140 - l * Math.sin(Math.PI * p);
+      const phase = t / 110 + shift;
+      path.setAttribute("d", swapped ? `M0 100${edge(level, amp, phase)} L100 100 Z` : `M0 -20${edge(level, amp, phase)} L100 -20 Z`);
+    });
+    if (swapped && t >= HALF * 2) return box.remove();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
 function renderLogin(note) {
   $app.innerHTML = `
   <main class="cf-hero min-h-screen max-w-md mx-auto px-4 py-8 flex flex-col justify-center gap-6">
     ${brand()}
-    <section class="${C.card} p-5 shadow-lg">
-      <h1 class="text-headline-lg-mobile text-on-surface">Creditflex Agents</h1>
-      <p class="${C.mute} mt-1 mb-4">${S.signup ? "Create your staff account. An admin must approve it before you can log in." : "Sign in with your staff email and password."}</p>
+    <section class="${C.card} cf-auth shadow-lg overflow-hidden">
+      <div class="cf-panel">
+        <span class="cf-drop cf-drop-a" aria-hidden="true"></span><span class="cf-drop cf-drop-b" aria-hidden="true"></span>
+        <h1 class="text-headline-lg-mobile">${S.signup ? "Join the team" : "Welcome back"}</h1>
+        <p class="text-body-md">${S.signup ? "Create your staff account. An admin must approve it before you can log in." : "Sign in with your staff email and password."}</p>
+        <svg class="cf-wave" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C15 0 30 0 50 5 S85 11 100 4 V10 H0 Z"/></svg>
+      </div>
+      <div class="cf-body px-5 pb-5 pt-3">
       <form id="authForm" class="space-y-3.5">
         ${S.signup ? `<div><label class="${C.lbl}" for="fn">Full name</label><input id="fn" class="${C.inp}" required minlength="2" autocomplete="name"></div>
         <div><label class="${C.lbl}" for="ph">Phone</label><input id="ph" class="${C.inp}" inputmode="tel" autocomplete="tel"></div>` : ""}
@@ -20,9 +62,10 @@ function renderLogin(note) {
       ${S.signup ? "" : `<div class="text-center -mt-1"><button class="${C.link}" id="fp" type="button">Forgot password?</button></div>`}
       <div class="text-center -mt-2"><button class="${C.link}" id="lg" type="button">Privacy &amp; terms</button></div>
       <div class="text-center mt-2"><button class="${C.link}" id="swap" type="button">${S.signup ? "I already have an account" : "New staff? Sign up"}</button></div>
+      </div>
     </section>
   </main>`;
-  $("swap").onclick = () => { S.signup = !S.signup; renderLogin(); };
+  $("swap").onclick = () => cfLiquid(() => { S.signup = !S.signup; renderLogin(); });
   $("lg").onclick = () => cfOpenLegal();
   if ($("fp")) $("fp").onclick = async () => {
     const email = $("em").value.trim();

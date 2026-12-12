@@ -1,4 +1,4 @@
-const SHELL_CACHE="creditflex-shell-v14";
+const SHELL_CACHE="creditflex-shell-v15";
 const RUNTIME_CACHE="creditflex-runtime-v2";
 const APP_URLS=["/","/styles.css","/app.js","/quick.js","/social.js","/vendor/supabase.js","/manifest.webmanifest","/icons/icon-192.png","/icons/apple-touch-icon.png"];
 const WARM_URLS=[];
