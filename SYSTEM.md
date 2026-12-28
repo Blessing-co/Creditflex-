@@ -1,6 +1,6 @@
 # SYSTEM — Creditflex Agents
 
-Read the shared engineering standards in Oboafo's `ARCHITECTURE.md`, `UI_UX.md` and `SECURITY.md` when available. Apply the following project-specific constraints.
+Read this repository's root `AGENTS.md`, `ARCHITECTURE.md`, `UI_UX.md`, `SECURITY.md` and this `SYSTEM.md` before editing. Apply the following project-specific constraints.
 
 - Purpose: mobile-first field-agent system for installment payments, customer records, statements, product catalogue, staff and admin tasks.
 - Stack: vanilla HTML/CSS/JavaScript PWA; editable source in `build/src/`; generated root assets; Supabase Auth/Postgres/RLS/storage; Vercel; service worker and IndexedDB offline queue.
